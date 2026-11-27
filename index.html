@@ -127,9 +127,14 @@ a[href^="tel:"] { color: inherit; text-decoration: none; }
     padding: 8px 12px; border-bottom: 1px solid var(--line); background: var(--bg); scrollbar-width: none; }
   .sh-anchors::-webkit-scrollbar { display: none; }
   .sh-anchors a { flex: 0 0 auto; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px;
-    font-size: 13px; color: var(--ink); text-decoration: none; white-space: nowrap; }
+    font-size: 13px; color: var(--ink); text-decoration: none; white-space: nowrap;
+    -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none;
+    transition: background-color .12s ease, color .12s ease, border-color .12s ease; }
+  .sh-anchors a:focus:not(:focus-visible) { outline: none; }
+  .sh-anchors a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .sh-anchors a.is-active { background: var(--accent); color: var(--bg); border-color: var(--accent); }
   .sh-anchors a:active { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .sh-anchors { scroll-snap-type: none; }
   html { scroll-padding-top: 96px; }
 }
 html { scroll-behavior: smooth; }
@@ -159,7 +164,7 @@ html, body { max-width: 100%; }
             </nav>
             <a href="tel:+79052222263" class="phone">+7 (905) 222-22-63</a>
         </div>
-    </header><nav class="sh-anchors" aria-label="Разделы страницы"><a href="#services">Услуги</a><a href="#promo">Акция</a><a href="#photos">Фото</a><a href="#reviews">Отзывы</a><a href="#booking">Запись</a><a href="#contacts">Контакты</a></nav><script>(function(){var n=document.querySelector('.sh-anchors'),h=document.querySelector('header');if(!n||!h)return;function f(){n.style.top=h.offsetHeight+'px';document.documentElement.style.scrollPaddingTop=(h.offsetHeight+n.offsetHeight+8)+'px';}f();addEventListener('resize',f);var ids=Array.prototype.map.call(n.querySelectorAll('a'),function(a){return a.getAttribute('href').slice(1);});function mark(){var y=scrollY+h.offsetHeight+n.offsetHeight+40,cur=null;ids.forEach(function(id){var s=document.getElementById(id);if(s&&s.offsetTop<=y)cur=id;});n.querySelectorAll('a').forEach(function(a){a.classList.toggle('is-active',a.getAttribute('href')==='#'+cur);});}mark();addEventListener('scroll',mark,{passive:true});})();</script>
+    </header><nav class="sh-anchors" aria-label="Разделы страницы"><a href="#services">Услуги</a><a href="#promo">Акция</a><a href="#photos">Фото</a><a href="#reviews">Отзывы</a><a href="#booking">Запись</a><a href="#contacts">Контакты</a></nav><script>(function(){var n=document.querySelector('.sh-anchors'),h=document.querySelector('header');if(!n||!h)return;function f(){n.style.top=h.offsetHeight+'px';document.documentElement.style.scrollPaddingTop=(h.offsetHeight+n.offsetHeight+8)+'px';}f();addEventListener('resize',f);var links=Array.prototype.slice.call(n.querySelectorAll('a'));var ids=links.map(function(a){return a.getAttribute('href').slice(1);});function setActive(id){links.forEach(function(a){a.classList.toggle('is-active',a.getAttribute('href')==='#'+id);});}var lock=0;links.forEach(function(a){a.addEventListener('click',function(){lock=Date.now()+1200;setActive(a.getAttribute('href').slice(1));});});function mark(){if(Date.now()<lock)return;var y=scrollY+h.offsetHeight+n.offsetHeight+40,cur=null;ids.forEach(function(id){var s=document.getElementById(id);if(s&&s.offsetTop<=y)cur=id;});setActive(cur);}mark();addEventListener('scroll',mark,{passive:true});})();</script>
 
     <section id="hero" class="section">
         <div class="container">
