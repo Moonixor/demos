@@ -147,6 +147,16 @@ section#hero.sh-has-photo-bg > .container { width: 100%; }
   font-size: 16px; line-height: 1.2; text-decoration: none; white-space: nowrap; }
 #hero .sh-hero-cta:hover, #hero .sh-hero-cta:focus-visible { filter: brightness(1.08); }
 #hero .sh-hero-cta:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+/* Вторая кнопка рядом: иначе она остаётся браузерной синей ссылкой и уезжает
+   под плашку — видно на демо без фото, где герой — только текст и две кнопки */
+#hero .sh-hero-cta + a { display: inline-flex; align-items: center; min-height: 50px;
+  margin-left: 18px; color: var(--ink); font-weight: 600; text-decoration: underline;
+  text-underline-offset: 4px; }
+#hero .sh-hero-cta + a:hover, #hero .sh-hero-cta + a:focus-visible { color: var(--accent); }
+/* Подзаголовок не липнет к заголовку: при кегле 90+px его выносные элементы
+   визуально входят в строку текста ниже */
+#hero h1 { line-height: 1.06; }
+#hero h1 + p, #hero h1 + .lede, #hero .lede { margin-top: 1.1em; }
 /* Карточка «Диагностика» в hero — ссылка на услуги, а не декоративная врезка */
 a.sh-hero-card { display: block; color: inherit; text-decoration: none; }
 a.sh-hero-card .hero-aside { transition: border-color .16s ease, background-color .16s ease; }
@@ -156,7 +166,7 @@ a.sh-hero-card:hover .hero-aside, a.sh-hero-card:focus-visible .hero-aside {
 a.sh-hero-card:focus-visible { outline: none; }
 @media (max-width: 640px) {
   #hero .sh-hero-cta { display: block; text-align: center; }
-  #hero .sh-hero-cta + .btn-secondary { display: inline-block; margin-top: 12px; }
+  #hero .sh-hero-cta + a { display: inline-flex; margin: 12px 0 0 0; min-height: 0; }
 }
 </style><style id="sh-photos-grid">
 /* Галерея — ровная сетка, без дыры справа: 6 фото = 3x2, 4 = 2x2 */
