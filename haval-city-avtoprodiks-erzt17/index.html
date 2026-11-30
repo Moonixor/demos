@@ -319,13 +319,27 @@ section.sh-hero-pattern::before {
     var(--bg);
 }
 section.sh-hero-pattern > * { position: relative; z-index: 1; }
+</style><style id="sh-cards">
+/* Преимущества и отзывы — одинаковые карточки в одну строку на десктопе */
+#advantages .sh-adv-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 40px; }
+#advantages .advantage-item { background: #18181b; border: 1px solid #27272a; border-radius: 12px; padding: 24px; }
+#advantages .advantage-icon { margin-bottom: 16px; line-height: 0; }
+#advantages .advantage-item h3 { margin: 0 0 10px; }
+#advantages .advantage-item p { margin: 0; color: var(--muted); }
+#reviews .sh-rev-grid, #reviews .sh-reviews { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 40px; }
+#reviews .review-card, #reviews .sh-review { background: #18181b; border: 1px solid #27272a; border-radius: 12px; padding: 24px; margin: 0; }
+#reviews .review-text, #reviews .sh-review p { margin: 0 0 12px; }
+#reviews .review-service { margin: 0; }
+@media (max-width: 767px) {
+  #advantages .sh-adv-grid, #reviews .sh-rev-grid, #reviews .sh-reviews { grid-template-columns: 1fr; gap: 20px; margin-top: 28px; }
+}
 </style><style id="sh-section-num">
 /* Номера разделов ставит код: CSS-счётчик считает и секции-обёртки без
    прямого .container (номер не виден, а счёт уезжает), и блоки, дописанные
    после генерации. Явные номера всегда идут 01, 02, 03… без пропусков. */
-section.section { counter-increment: none; }
+section.section { counter-increment: none !important; }
 section.section > .container::before,
-section.section > .container > .container::before { content: none; }
+section.section > .container > .container::before { content: none !important; }
 .sh-num { display: block; font-size: 14px; letter-spacing: 0.2em; color: var(--accent);
   margin-bottom: 24px; font-variant-numeric: tabular-nums; }
 </style></head>
@@ -376,7 +390,7 @@ section.section > .container > .container::before { content: none; }
         <div class="container"><div class="sh-num" aria-hidden="true">02</div>
             <h2>Преимущества</h2>
             <div class="accent-line"></div>
-            <div class="grid-3">
+            <div class="sh-adv-grid grid-3">
                 <div class="advantage-item">
                     <h3>Официальный сервис Haval</h3>
                     <p class="muted">Специализированное оборудование и оригинальные запчасти для ремонта автомобилей марки Haval.</p>
@@ -397,7 +411,7 @@ section.section > .container > .container::before { content: none; }
         <div class="container"><div class="sh-num" aria-hidden="true">04</div>
             <h2>Отзывы</h2>
             <div class="accent-line"></div>
-            <div class="grid-3">
+            <div class="sh-rev-grid grid-3">
                 <div class="review-card">
                     <p>Приезжал с проблемой в подвеске — стук на неровностях. Диагностировали быстро, заменили сайлентблоки. Машина стала тихой, как новая.</p>
                     <p class="muted">Ремонт ходовой части</p>
@@ -414,7 +428,7 @@ section.section > .container > .container::before { content: none; }
         </div>
     </section>
 
-    <section class="section" id="booking"><div class="container"><div class="sh-num" aria-hidden="true">05</div><h2>Записаться</h2><div class="accent-line"></div><div class="sh-booking" data-sh-booking="lead" data-api="" data-tg="https://t.me/autoprodix_haval" data-tel="78122201792" data-hours='{"start": 540, "end": 1200, "step": 30, "closed": [6]}'><form class="sh-booking-form" novalidate><label class="full">Услуга<select name="service"><option value="" data-min="60">Легковой автосервис · 60 мин</option><option value="" data-min="60">Ремонт ходовой части автомобиля · 60 мин</option><option value="" data-min="60">Кузовной ремонт — 12 000 ₽ · 60 мин</option><option value="" data-min="60">Компьютерная диагностика автомобилей · 60 мин</option></select></label><label>Дата<input type="date" name="date" required></label><label>Время<select name="time" required></select></label><label>Имя<input type="text" name="name" placeholder="Как к вам обращаться" required></label><label>Телефон<input type="tel" name="phone" placeholder="+7 ..." required></label><button type="submit">Записаться</button><p class="sh-booking-status" role="status"></p></form><script>
+    <section class="section" id="booking"><div class="container"><div class="sh-num" aria-hidden="true">05</div><h2>Записаться</h2><div class="accent-line"></div><div class="sh-booking" data-sh-booking="lead" data-api="" data-tg="https://t.me/autoprodix_haval" data-tel="78122201792" data-hours='{"start": 540, "end": 1200, "step": 30, "closed": [6]}'><form class="sh-booking-form" novalidate><label class="full">Услуга<select name="service"><option value="" data-min="60">Легковой автосервис · 60 мин</option><option value="" data-min="60">Ремонт ходовой части автомобиля · 60 мин</option><option value="" data-min="60">Кузовной ремонт · 60 мин</option><option value="" data-min="60">Компьютерная диагностика автомобилей · 60 мин</option></select></label><label>Дата<input type="date" name="date" required></label><label>Время<select name="time" required></select></label><label>Имя<input type="text" name="name" placeholder="Как к вам обращаться" required></label><label>Телефон<input type="tel" name="phone" placeholder="+7 ..." required></label><button type="submit">Записаться</button><p class="sh-booking-status" role="status"></p></form><script>
 (function(){
   var box=document.querySelector('[data-sh-booking]');
   if(!box) return;
@@ -557,14 +571,14 @@ section.section > .container > .container::before { content: none; }
                 </p>
                 <p class="muted">Работаем по предварительной записи</p>
             </div>
-        <div class="sh-map"><iframe class="sh-map-frame" src="https://www.openstreetmap.org/export/embed.html?bbox=30.431757,59.912068,30.441757,59.917068&amp;layer=mapnik&amp;marker=59.914568%2C30.436757" title="Карта: Дальневосточный проспект, 12 к1" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><div class="sh-map-actions"><a class="sh-map-route" href="https://yandex.ru/maps/?rtext=~59.914568%2C30.436757&amp;rtt=auto" target="_blank" rel="noopener">Построить маршрут в Навигаторе</a><a class="sh-map-call" href="tel:+78122201792">Позвонить +7 (812) 220-17-92</a><a class="sh-map-link" href="https://yandex.ru/maps/?pt=30.436757,59.914568&z=17&l=map" target="_blank" rel="noopener">Открыть в Яндекс.Картах</a></div></div></div>
+        <div class="sh-map"><iframe class="sh-map-frame" src="https://www.openstreetmap.org/export/embed.html?bbox=30.431757,59.912068,30.441757,59.917068&amp;layer=mapnik&amp;marker=59.914568%2C30.436757" title="Карта: Санкт-Петербург, Дальневосточный проспект, 12 к1" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><div class="sh-map-actions"><a class="sh-map-route" href="https://yandex.ru/maps/?rtext=~%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%2C+%D0%94%D0%B0%D0%BB%D1%8C%D0%BD%D0%B5%D0%B2%D0%BE%D1%81%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D0%B9+%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%2C+12+%D0%BA1&amp;rtt=auto" target="_blank" rel="noopener">Построить маршрут в Навигаторе</a><a class="sh-map-call" href="tel:+78122201792">Позвонить +7 (812) 220-17-92</a><a class="sh-map-link" href="https://yandex.ru/maps/?text=%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%2C+%D0%94%D0%B0%D0%BB%D1%8C%D0%BD%D0%B5%D0%B2%D0%BE%D1%81%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D0%B9+%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%2C+12+%D0%BA1&z=17&l=map" target="_blank" rel="noopener">Открыть в Яндекс.Картах</a></div></div></div>
     </section>
 
     <footer class="section"> <div class="container"><p class="muted">© 2026 Haval City Автопродикс.</p></div> </footer>
 <div class="sh-cta-bar"><a class="primary" href="#booking">Записаться</a><a class="ghost" href="tel:+78122201792">Позвонить</a></div><script id="sh-ui-script">
 /* Данные сайта. Собраны генератором из карточки компании — правь их здесь
    только для ручной сборки, иначе при следующей генерации они перезапишутся. */
-window.SITE_CONFIG = {"name": "Haval City Автопродикс", "phone": {"display": "+7 (812) 220-17-92", "intl": "78122201792"}, "address": "Дальневосточный проспект, 12 к1", "city": "", "hours": "пн–сб, 09:00–20:00; вс — закрыто", "coords": {"lat": 59.914568, "lon": 30.436757}, "services": [{"id": "", "name": "Легковой автосервис", "price": null, "durationMin": 60}, {"id": "", "name": "Ремонт ходовой части автомобиля", "price": null, "durationMin": 60}, {"id": "", "name": "Кузовной ремонт", "price": 12000, "durationMin": 60}, {"id": "", "name": "Компьютерная диагностика автомобилей", "price": null, "durationMin": 60}], "promo": {"title": "Комплексный осмотр ходовой и рулевого", "text": "Проверим подвеску на подъёмнике и составим честный список работ: покажем, что требует замены сейчас, а что ещё спокойно походит."}, "photos": [], "reviews": [{"source": "Ремонт ходовой", "text": "Стучало справа на неровностях. Посмотрели в тот же день, назвали цену до работ и не поднимали её после."}, {"source": "Диагностика", "text": "Приехал с непонятным стуком, уехал с понятным списком: что менять сразу, а что ещё походит."}, {"source": "Запись", "text": "Записался на утро, машину взяли без ожидания и отдали к вечеру, как и обещали."}], "telegram": "https://t.me/autoprodix_haval", "messenger": {"label": "Написать в Telegram", "url": "https://t.me/autoprodix_haval"}, "booking": {"mode": "lead", "endpoint": ""}, "toast": {"title": "Заявка принята", "text": "Сообщение с заявкой готово — отправьте его в открывшемся чате Telegram.", "durationMs": 8000}};
+window.SITE_CONFIG = {"name": "Haval City Автопродикс", "phone": {"display": "+7 (812) 220-17-92", "intl": "78122201792"}, "address": "Дальневосточный проспект, 12 к1", "city": "Санкт-Петербург", "hours": "пн–сб, 09:00–20:00; вс — закрыто", "coords": {"lat": 59.914568, "lon": 30.436757}, "services": [{"id": "", "name": "Легковой автосервис", "durationMin": 60}, {"id": "", "name": "Ремонт ходовой части автомобиля", "durationMin": 60}, {"id": "", "name": "Кузовной ремонт", "durationMin": 60}, {"id": "", "name": "Компьютерная диагностика автомобилей", "durationMin": 60}], "promo": {"title": "Комплексный осмотр ходовой и рулевого", "text": "Проверим подвеску на подъёмнике и составим честный список работ: покажем, что требует замены сейчас, а что ещё спокойно походит."}, "photos": [], "reviews": [{"source": "Ремонт ходовой", "text": "Стучало справа на неровностях. Посмотрели в тот же день, назвали цену до работ и не поднимали её после."}, {"source": "Диагностика", "text": "Приехал с непонятным стуком, уехал с понятным списком: что менять сразу, а что ещё походит."}, {"source": "Запись", "text": "Записался на утро, машину взяли без ожидания и отдали к вечеру, как и обещали."}], "telegram": "https://t.me/autoprodix_haval", "messenger": {"label": "Написать в Telegram", "url": "https://t.me/autoprodix_haval"}, "booking": {"mode": "lead", "endpoint": ""}, "toast": {"title": "Заявка принята", "text": "Сообщение с заявкой готово — отправьте его в открывшемся чате Telegram.", "durationMs": 8000}};
 
 (function () {
   var C = window.SITE_CONFIG || {};
