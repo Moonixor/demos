@@ -358,7 +358,30 @@ body { max-width: 100%; }
   h1, h2, .hero-title { overflow-wrap: anywhere; }
 }
 </style>
-</head>
+<style id="sh-hero-pattern">
+/* Первый экран без фото: голое чёрное поле читается как «сайт не доделан».
+   Тёмная геометрия + радиальный градиент дают глубину без картинки. */
+section.sh-hero-pattern { position: relative; isolation: isolate; }
+section.sh-hero-pattern::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 84% 8%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 62%),
+    radial-gradient(90% 80% at 8% 96%, rgba(255, 255, 255, 0.07), transparent 60%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.055) 0 1px, transparent 1px 46px),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 72px),
+    var(--bg);
+}
+section.sh-hero-pattern > * { position: relative; z-index: 1; }
+</style><style id="sh-section-num">
+/* Номера разделов ставит код: CSS-счётчик считает и секции-обёртки без
+   прямого .container (номер не виден, а счёт уезжает), и блоки, дописанные
+   после генерации. Явные номера всегда идут 01, 02, 03… без пропусков. */
+section.section { counter-increment: none; }
+section.section > .container::before,
+section.section > .container > .container::before { content: none; }
+.sh-num { display: block; font-size: 14px; letter-spacing: 0.2em; color: var(--accent);
+  margin-bottom: 24px; font-variant-numeric: tabular-nums; }
+</style></head>
 <body>
     <header>
         <div class="container">
@@ -370,9 +393,9 @@ body { max-width: 100%; }
                 <a href="#contacts">Контакты</a><a href="#promo">Акция</a><a href="#reviews">Отзывы</a></nav>
             <a href="tel:+78123132599" class="header-phone">+7 (812) 313-25-99</a>
         </div>
-    </header><nav class="sh-anchors" aria-label="Разделы страницы"><a href="#services">Услуги</a><a href="#promo">Акция</a><a href="#reviews">Отзывы</a><a href="#booking">Запись</a><a href="#contacts">Контакты</a></nav><script>(function(){var n=document.querySelector('.sh-anchors'),h=document.querySelector('header');if(!n||!h)return;function f(){n.style.top=h.offsetHeight+'px';document.documentElement.style.scrollPaddingTop=(h.offsetHeight+n.offsetHeight+8)+'px';}f();addEventListener('resize',f);var links=Array.prototype.slice.call(n.querySelectorAll('a'));var ids=links.map(function(a){return a.getAttribute('href').slice(1);});function setActive(id){links.forEach(function(a){a.classList.toggle('is-active',a.getAttribute('href')==='#'+id);});}var lock=0;links.forEach(function(a){a.addEventListener('click',function(){lock=Date.now()+1200;setActive(a.getAttribute('href').slice(1));});});function mark(){if(Date.now()<lock)return;var y=scrollY+h.offsetHeight+n.offsetHeight+40,cur=null;ids.forEach(function(id){var s=document.getElementById(id);if(s&&s.offsetTop<=y)cur=id;});setActive(cur);}mark();addEventListener('scroll',mark,{passive:true});})();</script>
+    </header><nav class="sh-anchors" aria-label="Разделы страницы"><a href="#services">Услуги</a><a href="#promo">Акция</a><a href="#booking">Запись</a><a href="#contacts">Контакты</a></nav><script>(function(){var n=document.querySelector('.sh-anchors'),h=document.querySelector('header');if(!n||!h)return;function f(){n.style.top=h.offsetHeight+'px';document.documentElement.style.scrollPaddingTop=(h.offsetHeight+n.offsetHeight+8)+'px';}f();addEventListener('resize',f);var links=Array.prototype.slice.call(n.querySelectorAll('a'));var ids=links.map(function(a){return a.getAttribute('href').slice(1);});function setActive(id){links.forEach(function(a){a.classList.toggle('is-active',a.getAttribute('href')==='#'+id);});}var lock=0;links.forEach(function(a){a.addEventListener('click',function(){lock=Date.now()+1200;setActive(a.getAttribute('href').slice(1));});});function mark(){if(Date.now()<lock)return;var y=scrollY+h.offsetHeight+n.offsetHeight+40,cur=null;ids.forEach(function(id){var s=document.getElementById(id);if(s&&s.offsetTop<=y)cur=id;});setActive(cur);}mark();addEventListener('scroll',mark,{passive:true});})();</script>
 
-    <section id="hero">
+    <section id="hero" class="sh-hero-pattern">
         <div class="container">
             <div class="hero-grid">
                 <div>
@@ -402,10 +425,10 @@ body { max-width: 100%; }
         </div>
     </section>
 
-    <section class="section" id="services"><div class="container"><h2>Услуги</h2><div class="accent-line"></div><div class="sh-services-grid" data-cols="4"><a class="sh-svc" href="#booking" data-service="0" aria-label="Записаться: Легковой автосервис"><h3>Легковой автосервис</h3><p class="sh-svc-meta">60 мин</p><span class="sh-svc-go" aria-hidden="true">Записаться →</span></a><a class="sh-svc" href="#booking" data-service="1" aria-label="Записаться: Выездной автосервис"><h3>Выездной автосервис</h3><p class="sh-svc-meta">60 мин</p><span class="sh-svc-go" aria-hidden="true">Записаться →</span></a><a class="sh-svc" href="#booking" data-service="2" aria-label="Записаться: Обслуживание автомобильных климатических систем"><h3>Обслуживание автомобильных климатических систем</h3><p class="sh-svc-meta">60 мин</p><span class="sh-svc-go" aria-hidden="true">Записаться →</span></a><a class="sh-svc" href="#booking" data-service="3" aria-label="Записаться: Ремонт спецтехники"><h3>Ремонт спецтехники</h3><p class="sh-svc-meta">60 мин</p><span class="sh-svc-go" aria-hidden="true">Записаться →</span></a></div></div></section>
+    <section class="section" id="services"><div class="container"><div class="sh-num" aria-hidden="true">01</div><h2>Услуги</h2><div class="accent-line"></div><div class="sh-services-grid" data-cols="4"><a class="sh-svc" href="#booking" data-service="0" aria-label="Записаться: Легковой автосервис"><h3>Легковой автосервис</h3><p class="sh-svc-meta">60 мин</p><span class="sh-svc-go" aria-hidden="true">Записаться →</span></a><a class="sh-svc" href="#booking" data-service="1" aria-label="Записаться: Выездной автосервис"><h3>Выездной автосервис</h3><p class="sh-svc-meta">60 мин</p><span class="sh-svc-go" aria-hidden="true">Записаться →</span></a><a class="sh-svc" href="#booking" data-service="2" aria-label="Записаться: Обслуживание автомобильных климатических систем"><h3>Обслуживание автомобильных климатических систем</h3><p class="sh-svc-meta">60 мин</p><span class="sh-svc-go" aria-hidden="true">Записаться →</span></a><a class="sh-svc" href="#booking" data-service="3" aria-label="Записаться: Ремонт спецтехники"><h3>Ремонт спецтехники</h3><p class="sh-svc-meta">60 мин</p><span class="sh-svc-go" aria-hidden="true">Записаться →</span></a></div></div></section>
 
     <section id="advantages" class="section">
-        <div class="container">
+        <div class="container"><div class="sh-num" aria-hidden="true">02</div>
             <h2>Преимущества</h2>
             <div class="accent-line"></div>
             <div class="grid-3">
@@ -434,8 +457,8 @@ body { max-width: 100%; }
         </div>
     </section>
 
-    <section class="section" id="promo"><div class="container"><div class="sh-promo"><div><h3>Комплексный осмотр ходовой и рулевого</h3><p>Проверим подвеску на подъёмнике и составим честный список работ: покажем, что требует замены сейчас, а что ещё спокойно походит.</p></div><a href="#booking">Записаться</a></div></div></section><section class="section" id="reviews" data-sh-example="1"><div class="container"><h2>Отзывы</h2><div class="accent-line"></div><div class="sh-reviews"><div class="sh-review"><div class="sh-review-src">Ремонт ходовой</div><p>Стучало справа на неровностях. Посмотрели в тот же день, назвали цену до работ и не поднимали её после.</p></div><div class="sh-review"><div class="sh-review-src">Диагностика</div><p>Приехал с непонятным стуком, уехал с понятным списком: что менять сразу, а что ещё походит.</p></div><div class="sh-review"><div class="sh-review-src">Запись</div><p>Записался на утро, машину взяли без ожидания и отдали к вечеру, как и обещали.</p></div></div><p class="sh-hours">График: пн–сб, 09:00–20:00; вс — закрыто</p></div></section><section id="booking" class="section">
-        <div class="container">
+    <section class="section" id="promo"><div class="container"><div class="sh-num" aria-hidden="true">03</div><div class="sh-promo"><div><h3>Комплексный осмотр ходовой и рулевого</h3><p>Проверим подвеску на подъёмнике и составим честный список работ: покажем, что требует замены сейчас, а что ещё спокойно походит.</p></div><a href="#booking">Записаться</a></div></div></section><section class="section" id="reviews" data-sh-example="1"><div class="container"><div class="sh-num" aria-hidden="true">04</div><h2>Отзывы</h2><div class="accent-line"></div><div class="sh-reviews"><div class="sh-review"><div class="sh-review-src">Ремонт ходовой</div><p>Стучало справа на неровностях. Посмотрели в тот же день, назвали цену до работ и не поднимали её после.</p></div><div class="sh-review"><div class="sh-review-src">Диагностика</div><p>Приехал с непонятным стуком, уехал с понятным списком: что менять сразу, а что ещё походит.</p></div><div class="sh-review"><div class="sh-review-src">Запись</div><p>Записался на утро, машину взяли без ожидания и отдали к вечеру, как и обещали.</p></div></div><p class="sh-hours">График: пн–сб, 09:00–20:00; вс — закрыто</p></div></section><section id="booking" class="section">
+        <div class="container"><div class="sh-num" aria-hidden="true">05</div>
             <h2>Запись онлайн</h2>
             <div class="accent-line"></div>
             <p class="lede">Оставьте заявку на ремонт или обслуживание — перезвоним в течение часа для уточнения деталей.</p>
@@ -576,7 +599,7 @@ body { max-width: 100%; }
     </section>
 
     <section id="contacts" class="section">
-        <div class="container">
+        <div class="container"><div class="sh-num" aria-hidden="true">06</div>
             <h2>Контакты</h2>
             <div class="accent-line"></div>
             <div class="contacts-grid">
