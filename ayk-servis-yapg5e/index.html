@@ -357,6 +357,17 @@ section.section > .container::before,
 section.section > .container > .container::before { content: none !important; }
 .sh-num { display: block; font-size: 14px; letter-spacing: 0.2em; color: var(--accent);
   margin-bottom: 24px; font-variant-numeric: tabular-nums; }
+</style><style id="sh-mobile-header">
+/* Узкий экран: шапка в колонку, иначе телефон ложится на ряд капсул */
+@media (max-width: 767px) {
+  header, .site-header, .header { height: auto !important; min-height: 64px; }
+  header .container, .site-header .container { flex-direction: column; align-items: flex-start;
+    gap: 8px; padding: 10px 0; }
+  header nav, .site-header nav { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; }
+  header a[href^="tel:"], .header-phone, .site-header a[href^="tel:"] { position: static !important;
+    margin: 0; }
+  .sh-anchors { position: static !important; top: auto !important; }
+}
 </style></head>
 <body>
     <header>
@@ -590,7 +601,7 @@ section.section > .container > .container::before { content: none !important; }
                     <p><a href="https://t.me/Mehanik_Aik_SPB" style="color: var(--accent); text-decoration: none;">Telegram</a></p>
                 </div>
             </div>
-        <div class="sh-map"><iframe class="sh-map-frame" src="https://www.openstreetmap.org/export/embed.html?bbox=30.281256,60.013837,30.291256,60.018837&amp;layer=mapnik&amp;marker=60.016337%2C30.286256" title="Карта: Санкт-Петербург, Парашютная улица, 68 к3" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><div class="sh-map-actions"><a class="sh-map-route" href="https://yandex.ru/maps/?rtext=~%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%2C+%D0%9F%D0%B0%D1%80%D0%B0%D1%88%D1%8E%D1%82%D0%BD%D0%B0%D1%8F+%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2C+68+%D0%BA3&amp;rtt=auto" target="_blank" rel="noopener">Построить маршрут в Навигаторе</a><a class="sh-map-call" href="tel:+79118411151">Позвонить +7 (911) 841-11-51</a><a class="sh-map-link" href="https://yandex.ru/maps/?text=%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%2C+%D0%9F%D0%B0%D1%80%D0%B0%D1%88%D1%8E%D1%82%D0%BD%D0%B0%D1%8F+%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2C+68+%D0%BA3&z=17&l=map" target="_blank" rel="noopener">Открыть в Яндекс.Картах</a></div></div></div>
+        <div class="sh-map"><iframe class="sh-map-frame" src="https://yandex.ru/map-widget/v1/?pt=30.286256,60.016337,pm2rdm&amp;z=16" title="Карта: Санкт-Петербург, Парашютная улица, 68 к3" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><div class="sh-map-actions"><a class="sh-map-route" href="https://yandex.ru/maps/?rtext=~%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%2C+%D0%9F%D0%B0%D1%80%D0%B0%D1%88%D1%8E%D1%82%D0%BD%D0%B0%D1%8F+%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2C+68+%D0%BA3&amp;rtt=auto" target="_blank" rel="noopener">Построить маршрут в Навигаторе</a><a class="sh-map-call" href="tel:+79118411151">Позвонить +7 (911) 841-11-51</a><a class="sh-map-link" href="https://yandex.ru/maps/?text=%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%2C+%D0%9F%D0%B0%D1%80%D0%B0%D1%88%D1%8E%D1%82%D0%BD%D0%B0%D1%8F+%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2C+68+%D0%BA3&z=17&l=map" target="_blank" rel="noopener">Открыть в Яндекс.Картах</a></div></div></div>
     </section>
 
     <footer class="section"> <div class="container"><span class="muted">© 2026 Айк Сервис.</span></div> </footer>
