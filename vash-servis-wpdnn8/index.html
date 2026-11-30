@@ -395,15 +395,26 @@ section.section > .container > .container::before { content: none !important; }
 .sh-num { display: block; font-size: 14px; letter-spacing: 0.2em; color: var(--accent);
   margin-bottom: 24px; font-variant-numeric: tabular-nums; }
 </style><style id="sh-mobile-header">
-/* Узкий экран: шапка в колонку, иначе телефон ложится на ряд капсул */
+/* Узкий экран как на Vos: название слева, телефон справа,
+   текстовое меню скрыто, разделы — горизонтальная лента капсул под шапкой */
 @media (max-width: 767px) {
-  header, .site-header, .header { height: auto !important; min-height: 64px; }
-  header .container, .site-header .container { flex-direction: column; align-items: flex-start;
-    gap: 8px; padding: 10px 0; }
-  header nav, .site-header nav { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; }
-  header a[href^="tel:"], .header-phone, .site-header a[href^="tel:"] { position: static !important;
-    margin: 0; }
-  .sh-anchors { position: static !important; top: auto !important; }
+  header, .site-header, .header { height: 64px !important; min-height: 64px; }
+  header .container, .site-header .container {
+    display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center;
+    justify-content: space-between; gap: 8px; padding: 0; width: 100%;
+  }
+  header nav, .site-header nav, .header nav { display: none !important; }
+  header a[href^="tel:"], header .phone, .header-phone, .site-header a[href^="tel:"] {
+    position: static !important; margin: 0 0 0 auto; white-space: nowrap; font-size: 14px;
+  }
+  .sh-anchors {
+    display: flex !important; flex-wrap: nowrap; gap: 6px;
+    overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    position: sticky; top: 64px; z-index: 55;
+    padding: 8px 12px; border-bottom: 1px solid var(--line); background: var(--bg);
+  }
+  .sh-anchors::-webkit-scrollbar { display: none; }
+  .sh-anchors a { flex: 0 0 auto; white-space: nowrap; }
 }
 </style></head>
 <body>
