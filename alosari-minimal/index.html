@@ -1015,14 +1015,29 @@ img, iframe, video { max-width: 100% !important; height: auto !important; }
 
 
 
-<style id="god-nav-css">
-    /* ??????? ????????? ?????? ? ???? */
-    header nav a, 
+<style id="nav-pills-final">
+    /* ==========================================
+       NAVIGATION PILLS - FINAL FIX
+       ========================================== */
+    /* Base state: transparent bg, gray border, pill shape */
+    header nav a,
     header nav a:visited,
-    header nav a:focus, 
-    header nav a:active, 
+    header nav a:focus,
     header nav a.active,
-    header nav a:focus-visible {
+    header nav a.is-active,
+    header nav a:focus-visible,
+    .sh-anchors a,
+    .sh-anchors a:visited,
+    .sh-anchors a:focus,
+    .sh-anchors a.active,
+    .sh-anchors a.is-active,
+    .sh-anchors a:focus-visible,
+    .nav-pills a,
+    .nav-pills a:visited,
+    .nav-pills a:focus,
+    .nav-pills a.active,
+    .nav-pills a.is-active,
+    .nav-pills a:focus-visible {
         background-color: transparent !important;
         color: #111111 !important;
         border: 1px solid #e5e5e5 !important;
@@ -1031,43 +1046,50 @@ img, iframe, video { max-width: 100% !important; height: auto !important; }
         text-decoration: none !important;
         outline: none !important;
         box-shadow: none !important;
+        -webkit-tap-highlight-color: transparent !important;
+        transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
     }
 
-    /* ?????? ??? ?????? ??? ????????? ????? (?? ??) */
+    /* Active state from scrollspy - only for scrollspy, NOT for tap */
+    header nav a.is-active,
+    .sh-anchors a.is-active,
+    .nav-pills a.is-active {
+        background-color: #111111 !important;
+        color: #ffffff !important;
+        border-color: #111111 !important;
+    }
+
+    /* HOVER: ONLY on devices with hover capability (desktop) */
     @media (hover: hover) {
-        header nav a:hover {
-            background-color: #111111 !important;
-            color: #ffffff !important;
-            border: 1px solid #111111 !important;
-        }
+    header nav a:hover,
+    .sh-anchors a:hover,
+    .nav-pills a:hover {
+        background-color: #111111 !important;
+        color: #ffffff !important;
+        border-color: #111111 !important;
     }
-</style>
-
-<style id="final-absolute-nav">
-    /* ??????? ????? ??????. ??????? ???: ???, ????, ????? */
-    header nav a, 
-    header nav a:visited,
-    header nav a:focus, 
-    header nav a:active, 
-    header nav a.active,
-    header nav a:focus-visible {
-        background-color: transparent !important;
-        color: #111111 !important;
-        border: 1px solid #e5e5e5 !important;
-        border-radius: 50px !important;
-        padding: 8px 16px !important;
-        text-decoration: none !important;
-        outline: none !important;
-        box-shadow: none !important;
     }
 
-    /* ?????? ??? ?????? ??? ????????? ????? (?? ??) */
-    @media (hover: hover) {
-        header nav a:hover {
-            background-color: #111111 !important;
-            color: #ffffff !important;
-            border: 1px solid #111111 !important;
-        }
+    /* ACTIVE (tap/press): brief flash on touch devices */
+    @media (hover: none) {
+    header nav a:active,
+    .sh-anchors a:active,
+    .nav-pills a:active {
+        background-color: #111111 !important;
+        color: #ffffff !important;
+        border-color: #111111 !important;
+    }
+    }
+
+    /* Kill blue tap highlight everywhere */
+    a, button, .btn {
+        -webkit-tap-highlight-color: transparent !important;
+    }
+
+    /* Prevent text selection on nav */
+    header nav a, .sh-anchors a, .nav-pills a {
+        user-select: none !important;
+        -webkit-user-select: none !important;
     }
 </style>
 </head>
@@ -1082,7 +1104,7 @@ img, iframe, video { max-width: 100% !important; height: auto !important; }
                 <a href="#contacts">Контакты</a></nav>
       <a href="tel:+78129843210" style="color: #111111; text-decoration: none; font-weight: 600;">+7 (812) 984-32-10</a>
     </div>
-  </header><nav class="sh-anchors" aria-label="Разделы страницы"><a href="#services">Услуги</a><a href="#promo">Акция</a><a href="#reviews">Отзывы</a><a href="#booking">Запись</a><a href="#contacts">Контакты</a></nav>
+  </header><nav class="sh-anchors" aria-label="Разделы страницы"><a href="#services">Услуги</a><a href="#promo">Акция</a><a href="#reviews">Отзывы</a><a href="#booking">Запись</a><a href="#contacts">Контакты</a></nav><script>(function(){var n=document.querySelector('.sh-anchors'),h=document.querySelector('header');if(!n||!h)return;function f(){n.style.top=h.offsetHeight+'px';document.documentElement.style.scrollPaddingTop=(h.offsetHeight+n.offsetHeight+8)+'px';}f();addEventListener('resize',f);var links=Array.prototype.slice.call(n.querySelectorAll('a'));var ids=links.map(function(a){return a.getAttribute('href').slice(1);});function setActive(id){links.forEach(function(a){a.classList.toggle('is-active',a.getAttribute('href')==='#'+id);});}var lock=0;links.forEach(function(a){a.addEventListener('click',function(){lock=Date.now()+1200;setActive(a.getAttribute('href').slice(1));});});function mark(){if(Date.now()<lock)return;var y=scrollY+h.offsetHeight+n.offsetHeight+40,cur=null;ids.forEach(function(id){var s=document.getElementById(id);if(s&&s.offsetTop<=y)cur=id;});setActive(cur);}mark();addEventListener('scroll',mark,{passive:true});})();</script><script>(function(){var headerNav=document.querySelector('header nav');var anchorsNav=document.querySelector('.sh-anchors');var mobileNav=document.querySelector('.nav-pills');var allNavs=[headerNav,anchorsNav,mobileNav].filter(Boolean);var links=[];allNavs.forEach(function(nav){if(nav){links=links.concat(Array.prototype.slice.call(nav.querySelectorAll('a')));}});var ids=links.map(function(a){return a.getAttribute('href').slice(1);});function setActive(id){links.forEach(function(a){a.classList.toggle('is-active',a.getAttribute('href')==='#'+id);});}var lock=0;links.forEach(function(a){a.addEventListener('click',function(){lock=Date.now()+1200;setActive(a.getAttribute('href').slice(1));});});function mark(){if(Date.now()<lock)return;var h=document.querySelector('header');var y=scrollY+(h?h.offsetHeight:0)+80,cur=null;ids.forEach(function(id){var s=document.getElementById(id);if(s&&s.offsetTop<=y)cur=id;});setActive(cur);}mark();addEventListener('scroll',mark,{passive:true});})();</script>
   <section id="hero" >
     <div class="container">
       <div class="hero-grid">
