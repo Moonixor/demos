@@ -1042,26 +1042,54 @@ img, iframe, video { max-width: 100% !important; height: auto !important; }
         }
     }
 </style>
+
+<style id="final-absolute-nav">
+    /* ??????? ????? ??????. ??????? ???: ???, ????, ????? */
+    header nav a, 
+    header nav a:visited,
+    header nav a:focus, 
+    header nav a:active, 
+    header nav a.active,
+    header nav a:focus-visible {
+        background-color: transparent !important;
+        color: #111111 !important;
+        border: 1px solid #e5e5e5 !important;
+        border-radius: 50px !important;
+        padding: 8px 16px !important;
+        text-decoration: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+    }
+
+    /* ?????? ??? ?????? ??? ????????? ????? (?? ??) */
+    @media (hover: hover) {
+        header nav a:hover {
+            background-color: #111111 !important;
+            color: #ffffff !important;
+            border: 1px solid #111111 !important;
+        }
+    }
+</style>
 </head>
 <body>
   <header>
     <div class="container" style="display: flex; justify-content: space-between; align-items: center; height: 64px; border-bottom: 1px solid var(--line);">
-      <a href="#hero" style="color: var(--ink); text-decoration: none;">Алосари</a>
-      <nav><a href="#services" style="color: var(--ink); text-decoration: none;">Услуги</a>
-                <a href="#promo" style="color: var(--ink); text-decoration: none;">Акция</a>
-                <a href="#reviews" style="color: var(--ink); text-decoration: none;">Отзывы</a>
-                <a href="#booking" style="color: var(--ink); text-decoration: none;">Запись</a>
-                <a href="#contacts" style="color: var(--ink); text-decoration: none;">Контакты</a></nav>
+      <a href="#hero">Алосари</a>
+      <nav><a href="#services">Услуги</a>
+                <a href="#promo">Акция</a>
+                <a href="#reviews">Отзывы</a>
+                <a href="#booking">Запись</a>
+                <a href="#contacts">Контакты</a></nav>
       <a href="tel:+78129843210" style="color: #111111; text-decoration: none; font-weight: 600;">+7 (812) 984-32-10</a>
     </div>
-  </header><nav class="sh-anchors" aria-label="Разделы страницы"><a href="#services" style="color: var(--ink); text-decoration: none;">Услуги</a><a href="#promo" style="color: var(--ink); text-decoration: none;">Акция</a><a href="#reviews" style="color: var(--ink); text-decoration: none;">Отзывы</a><a href="#booking" style="color: var(--ink); text-decoration: none;">Запись</a><a href="#contacts" style="color: var(--ink); text-decoration: none;">Контакты</a></nav><script>(function(){var n=document.querySelector('.sh-anchors'),h=document.querySelector('header');if(!n||!h)return;function f(){n.style.top=h.offsetHeight+'px';document.documentElement.style.scrollPaddingTop=(h.offsetHeight+n.offsetHeight+8)+'px';}f();addEventListener('resize',f);var links=Array.prototype.slice.call(n.querySelectorAll('a'));var ids=links.map(function(a){return a.getAttribute('href').slice(1);});function setActive(id){links.forEach(function(a){a.classList.toggle('is-active',a.getAttribute('href')==='#'+id);});}var lock=0;links.forEach(function(a){a.addEventListener('click',function(){lock=Date.now()+1200;setActive(a.getAttribute('href').slice(1));});});function mark(){if(Date.now()<lock)return;var y=scrollY+h.offsetHeight+n.offsetHeight+40,cur=null;ids.forEach(function(id){var s=document.getElementById(id);if(s&&s.offsetTop<=y)cur=id;});setActive(cur);}mark();addEventListener('scroll',mark,{passive:true});})();</script>
+  </header><nav class="sh-anchors" aria-label="Разделы страницы"><a href="#services">Услуги</a><a href="#promo">Акция</a><a href="#reviews">Отзывы</a><a href="#booking">Запись</a><a href="#contacts">Контакты</a></nav>
   <section id="hero" >
     <div class="container">
       <div class="hero-grid">
         <div>
           <h1>Алосари <span class="dash">—</span> Легковой автосервис</h1>
           <p>Ремонт ходовой части автомобиля, замена масла и запчасти для иномарок</p>
-          <a href="#booking" class="btn-primary sh-hero-cta">Записаться онлайн</a>
+          <a href="#booking">Записаться онлайн</a>
           <a href="https://t.me/alosari" class="btn-secondary" target="_blank" rel="noopener">Написать в Telegram</a>
         </div>
         <div class="hero-facts">
@@ -1092,7 +1120,7 @@ img, iframe, video { max-width: 100% !important; height: auto !important; }
       </div>
     </div>
   </section>
-  <section class="section" id="services"><div class="container"><div class="sh-num" aria-hidden="true">02</div><h2>Услуги</h2><div class="accent-line"></div><div class="sh-services-grid" data-cols="4"><a class="sh-svc" href="#booking" data-service="0" aria-label="Записаться: Легковой автосервис"><h3>Легковой автосервис</h3><p class="sh-svc-meta"></p><span class="sh-svc-go" aria-hidden="true">Записаться →</span></a><a class="sh-svc" href="#booking" data-service="1" aria-label="Записаться: Замена масла"><h3>Замена масла</h3><p class="sh-svc-meta">60 мин</p><span class="sh-svc-go" aria-hidden="true">Записаться →</span></a><a class="sh-svc" href="#booking" data-service="2" aria-label="Записаться: Запчасти для иномарок"><h3>Запчасти для иномарок</h3><p class="sh-svc-meta"></p><span class="sh-svc-go" aria-hidden="true">Записаться →</span></a><a class="sh-svc" href="#booking" data-service="3" aria-label="Записаться: Ремонт ходовой части автомобиля"><h3>Ремонт ходовой части автомобиля</h3><p class="sh-svc-meta">60 мин</p><span class="sh-svc-go" aria-hidden="true">Записаться →</span></a></div></div></section>
+  <section class="section" id="services"><div class="container"><div class="sh-num" aria-hidden="true">02</div><h2>Услуги</h2><div class="accent-line"></div><div class="sh-services-grid" data-cols="4"><a class="sh-svc" href="#booking"><h3>Легковой автосервис</h3><p class="sh-svc-meta"></p><span class="sh-svc-go" aria-hidden="true">Записаться →</span></a><a class="sh-svc" href="#booking"><h3>Замена масла</h3><p class="sh-svc-meta">60 мин</p><span class="sh-svc-go" aria-hidden="true">Записаться →</span></a><a class="sh-svc" href="#booking"><h3>Запчасти для иномарок</h3><p class="sh-svc-meta"></p><span class="sh-svc-go" aria-hidden="true">Записаться →</span></a><a class="sh-svc" href="#booking"><h3>Ремонт ходовой части автомобиля</h3><p class="sh-svc-meta">60 мин</p><span class="sh-svc-go" aria-hidden="true">Записаться →</span></a></div></div></section>
   <section class="section" id="promo"><div class="container"><div class="sh-num" aria-hidden="true">03</div><div class="sh-promo"><div><h3>Первичная диагностика — в подарок при записи на ремонт</h3><p>Проверим автомобиль на подъёмнике и составим честный список работ: покажем, что требует внимания сейчас, а что ещё спокойно походит.</p></div><a href="#booking">Записаться</a></div></div></section>
   <section class="section" id="reviews" data-sh-example="1"><div class="container"><div class="sh-num" aria-hidden="true">04</div><h2>С какими задачами приезжают</h2><div class="accent-line"></div><div class="sh-rev-grid sh-reviews"><div class="sh-review"><div class="sh-review-src">Диагностика и ТО</div><p>Полная проверка автомобиля перед сезоном или покупкой: ходовая, двигатель, электроника, уровни технических жидкостей.</p></div><div class="sh-review"><div class="sh-review-src">Ремонт ходовой части</div><p>Замена амортизаторов, рычагов, стоек стабилизатора, подшипников ступиц, развал-схождение — работаем по каталогу производителя.</p></div><div class="sh-review"><div class="sh-review-src">Ремонт двигателя и коробки</div><p>От замены масла и свечей до капитального ремонта ДВС, АКПП и МКПП — честные сроки и гарантия на работы.</p></div></div><p class="sh-hours">[УТОЧНИТЬ ГРАФИК]</p></div></section><section class="section" id="process" data-sh-process="1"><div class="container">
 <h2>Как мы работаем</h2><div class="accent-line"></div>
@@ -1102,139 +1130,7 @@ img, iframe, video { max-width: 100% !important; height: auto !important; }
 <div class="sh-process-step"><span>03</span><p>Приезжаете на бесплатную диагностику.</p></div>
 <div class="sh-process-step"><span>04</span><p>Называем точную цену и делаем ремонт.</p></div>
 </div></div></section>
-  <section id="booking"><div class="container"><div class="sh-num" aria-hidden="true">05</div><h2>Записаться</h2><div class="accent-line"></div><div class="sh-booking" data-sh-booking="lead" data-api="" data-tg="https://t.me/alosari" data-tel="78129843210" data-hours='{"start": 540, "end": 1200, "step": 30, "closed": [6]}'><form class="sh-booking-form" novalidate><label class="full">Услуга<select name="service"><option value="" data-min="60">Легковой автосервис · 60 мин</option><option value="" data-min="60">Замена масла · 60 мин</option><option value="" data-min="60">Запчасти для иномарок · </option><option value="" data-min="60">Ремонт ходовой части автомобиля · 60 мин</option></select></label><label>Дата<input type="date" name="date" required></label><label>Время<select name="time" required></select></label><label>Имя<input type="text" name="name" placeholder="Как к вам обращаться" required></label><label>Телефон<input type="tel" name="phone" placeholder="+7 ..." required></label><button type="submit">Записаться</button><p class="sh-booking-status" role="status"></p></form><script>
-(function(){
-  var box=document.querySelector('[data-sh-booking]');
-  if(!box) return;
-  var f=box.querySelector('form'), mode=box.getAttribute('data-sh-booking');
-  var api=box.getAttribute('data-api')||'', tg=box.getAttribute('data-tg')||'';
-  var H=JSON.parse(box.getAttribute('data-hours')||'{}');
-  var d=f.querySelector('[name=date]'), t=f.querySelector('[name=time]'),
-      s=f.querySelector('[name=service]'), st=f.querySelector('.sh-booking-status'),
-      btn=f.querySelector('button');
-  function pad(n){return (n<10?'0':'')+n;}
-  function iso(dt){return dt.getFullYear()+'-'+pad(dt.getMonth()+1)+'-'+pad(dt.getDate());}
-  var now=new Date();
-  d.min=iso(now); d.max=iso(new Date(Date.now()+30*864e5));
-  if(!d.value) d.value=iso(now);
-  function dur(){var o=s.options[s.selectedIndex]; return o?parseInt(o.getAttribute('data-min')||'60',10):60;}
-  function say(txt, ok){ st.textContent=txt||''; st.className='sh-booking-status '+(ok?'is-ok':'is-error'); }
-  function copyText(text){
-    // tg://resolve не умеет подставить текст заявки — копируем, чтобы вставить в чат
-    try{
-      if(navigator.clipboard && navigator.clipboard.writeText){
-        var p=navigator.clipboard.writeText(text);
-        if(p && p.catch) p.catch(function(){ legacyCopy(text); });
-        return;
-      }
-    }catch(err){}
-    legacyCopy(text);
-  }
-  function legacyCopy(text){
-    try{
-      var ta=document.createElement('textarea');
-      ta.value=text; ta.setAttribute('readonly','');
-      ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.opacity='0';
-      document.body.appendChild(ta); ta.select(); document.execCommand('copy');
-      document.body.removeChild(ta);
-    }catch(err){}
-  }
-  function localSlots(){
-    var p=d.value.split('-'); if(p.length<3) return [];
-    var day=new Date(+p[0], +p[1]-1, +p[2]);
-    if((H.closed||[]).indexOf((day.getDay()+6)%7)>=0) return [];
-    var out=[], start=H.start||540, end=H.end||1200, step=H.step||30, len=dur();
-    for(var m=start; m+len<=end; m+=step){
-      if(iso(day)===iso(now) && m<=now.getHours()*60+now.getMinutes()) continue;
-      out.push(pad(Math.floor(m/60))+':'+pad(m%60));
-    }
-    return out;
-  }
-  function fill(slots){
-    if(!slots.length){ t.innerHTML='<option value="">Нет свободного времени</option>'; return; }
-    t.innerHTML=slots.map(function(x){return '<option>'+x+'</option>';}).join('');
-    // По умолчанию — утренний слот (10:00), а не последний час дня:
-    // иначе клиент видит «19:00» и решает, что свободно только поздно вечером.
-    var pick='';
-    for(var i=0;i<slots.length;i++){ if(slots[i]>='10:00'){ pick=slots[i]; break; } }
-    t.value = pick || slots[slots.length-1];
-  }
-  function load(){
-    if(mode==='api'){
-      t.innerHTML='<option>Загрузка…</option>';
-      fetch(api+'/slots?date='+encodeURIComponent(d.value)+'&service='+encodeURIComponent(s.value||''))
-        .then(function(r){return r.json();})
-        .then(function(res){ if(!res.ok){say(res.error||'Не удалось узнать время',false); t.innerHTML=''; return;} fill(res.slots); })
-        .catch(function(){ say('Не удалось проверить время — позвоните.', false); t.innerHTML=''; });
-      return;
-    }
-    var slots=localSlots();
-    fill(slots);
-    say(slots.length?'':'В этот день не работаем — выберите другой.', true);
-  }
-  d.addEventListener('change', load); s.addEventListener('change', load);
-  function pickDay(){
-    // По умолчанию — ближайший рабочий день начиная с завтра: сегодняшние
-    // оставшиеся часы давали «19:00» и полное отсутствие дневных слотов
-    var probe=new Date(now.getTime());
-    probe.setDate(probe.getDate()+1);
-    for(var i=0;i<14;i++){
-      d.value=iso(probe);
-      if(localSlots().length) return;
-      probe.setDate(probe.getDate()+1);
-    }
-  }
-  pickDay(); load();
-  f.addEventListener('submit', function(e){
-    e.preventDefault();
-    var name=f.elements.name.value.trim(), phone=f.elements.phone.value.trim();
-    var digits=phone.replace(/[^0-9]/g,'');
-    if(name.length<2){ say('Напишите имя, чтобы мастер знал, кого ждать.', false); f.elements.name.focus(); return; }
-    if(/[^0-9\s()+-]/.test(phone)){ say('В телефоне только цифры: например +7 905 222-22-63.', false); f.elements.phone.focus(); return; }
-    if(digits.length<10){ say('В телефоне меньше 10 цифр — проверьте номер.', false); f.elements.phone.focus(); return; }
-    if(!t.value){ say('Выберите время.', false); return; }
-    btn.disabled=true;
-    var label=(s.options[s.selectedIndex].textContent||'').split(' · ')[0];
-    var form=f;
-    function sent(){
-      // Тост рисует общий скрипт страницы, поля чистим здесь же
-      document.dispatchEvent(new CustomEvent('sh:booking-sent',
-        {detail:{service:label, date:form.elements.date.value, time:form.elements.time.value}}));
-      form.elements.name.value=''; form.elements.phone.value='';
-    }
-    if(mode==='lead'){
-      var msg='Здравствуйте! Хочу записаться: '+label+', '+d.value+' в '+t.value+'. Меня зовут '+name+', телефон '+phone+'.';
-      if(tg){
-        // Строго Telegram: ник — чат с готовым текстом, номер — приложение
-        sent();
-        if(tg.indexOf('tg://')===0){
-          copyText(msg);
-          window.location.href=tg;
-          say('Открываю Telegram — заявка скопирована, вставьте её в чат с мастером.', true);
-        } else {
-          window.open(tg+(tg.indexOf('?')>=0?'&':'?')+'text='+encodeURIComponent(msg), '_blank');
-          say('Открыл чат в Telegram — отправьте сообщение, и время за вами.', true);
-        }
-        btn.disabled=false; return;
-      }
-      var tel=box.getAttribute('data-tel')||'';
-      if(tel){ window.location.href='tel:+'+tel; say('Набираю номер — скажите мастеру: '+label+', '+d.value+' в '+t.value+'.', true); btn.disabled=false; return; }
-      say('Позвоните нам: телефон в шапке — мастер запишет за минуту.', true); btn.disabled=false; return;
-    }
-    say('Отправляем…', true);
-    fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({name:name, phone:phone, date:d.value, time:t.value, service:s.value})})
-      .then(function(r){return r.json();})
-      .then(function(res){
-        if(res.ok){ sent(); f.innerHTML='<p class="sh-booking-status is-ok full">Записали на '+res.booking.day+' в '+res.booking.time+' — '+res.booking.service+'. Мастер ждёт вас.</p>'; return; }
-        say(res.error||'Не получилось отправить', false);
-        if((res.error||'').indexOf('занято')>=0) load();
-      })
-      .catch(function(){ say('Связь пропала — позвоните, запишем голосом.', false); })
-      .then(function(){ btn.disabled=false; });
-  });
-})();
-</script><div class="sh-booking-cta"><a href="tel:+78129843210">Позвонить +7 (812) 984-32-10</a></div><p class="sh-booking-note">Перезвоним и подтвердим удобное время.</p></div></div></section><section id="contacts" class="section">
+  <section id="booking"><div class="container"><div class="sh-num" aria-hidden="true">05</div><h2>Записаться</h2><div class="accent-line"></div><div class="sh-booking" data-sh-booking="lead" data-api="" data-tg="https://t.me/alosari" data-tel="78129843210" data-hours='{"start": 540, "end": 1200, "step": 30, "closed": [6]}'><form class="sh-booking-form" novalidate><label class="full">Услуга<select name="service"><option value="" data-min="60">Легковой автосервис · 60 мин</option><option value="" data-min="60">Замена масла · 60 мин</option><option value="" data-min="60">Запчасти для иномарок · </option><option value="" data-min="60">Ремонт ходовой части автомобиля · 60 мин</option></select></label><label>Дата<input type="date" name="date" required></label><label>Время<select name="time" required></select></label><label>Имя<input type="text" name="name" placeholder="Как к вам обращаться" required></label><label>Телефон<input type="tel" name="phone" placeholder="+7 ..." required></label><button type="submit">Записаться</button><p class="sh-booking-status" role="status"></p></form><div class="sh-booking-cta"><a href="tel:+78129843210">Позвонить +7 (812) 984-32-10</a></div><p class="sh-booking-note">Перезвоним и подтвердим удобное время.</p></div></div></section><section id="contacts" class="section">
     <div class="container"><div class="sh-num" aria-hidden="true">06</div>
       <h2>Контакты</h2>
       <div class="accent-line"></div>
@@ -1289,18 +1185,6 @@ window.SITE_CONFIG = {"name": "Алосари", "phone": {"display": "+7 (812) 9
     if (routeLink && routeLink.getAttribute('href') !== route) routeLink.setAttribute('href', route);
   }
 </script>
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const navLinks = document.querySelectorAll('header nav a');
-        navLinks.forEach(link => {
-            link.addEventListener('click', function(e) {
-                // ????????????? ??????? ????? ? ??????
-                this.blur();
-                // ??????? ????? active, ???? ?????? ?????? ????? ??? ????????
-                navLinks.forEach(l => l.classList.remove('active'));
-            });
-        });
-    });
-</script>
+
 </body>
 </html>
