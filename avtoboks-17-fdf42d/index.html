@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Автобокс 17 — Легковой автосервис</title>
   <meta name="description" content="Легковой автосервис, ремонт ходовой части автомобиля, ремонт бензиновых двигателей, ремонт дизельных двигателей в Санкт-Петербурге, запись на диагностику">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Автобокс 17","telephone":"+79312676737","address":{"@type":"PostalAddress","streetAddress":"улица Электропультовцев, 7 лит АИ"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Автобокс 17", "telephone": "79312676737", "address": {"@type": "PostalAddress", "streetAddress": "улица Электропультовцев, 7 лит АИ"}}</script>
   <style id="sh-minimal">
 /* Minimal template — Swiss typography, light theme */
 :root {
@@ -96,7 +96,8 @@ a.sh-svc:hover, a.sh-svc:focus-visible { background: var(--surface); border-colo
   .sh-demo-watermark { color: #666; }
 }
 
-/* --- Fix logo hover --- */
+/* --- ????????? ??????? ?? ????????? --- */
+/* ??????? ????? ? ???????? ????? */
 header > a:first-child, header > a:first-child:hover, header .logo, header .logo:hover {
     background-color: transparent !important;
     color: #111111 !important;
@@ -104,7 +105,7 @@ header > a:first-child, header > a:first-child:hover, header .logo, header .logo
     box-shadow: none !important;
 }
 
-/* --- Fix buttons --- */
+/* ?????????? ?????? ????? ???? ??????? */
 button, .btn, .btn-primary, [type="submit"], .sh-map-btn, .sh-promo-btn, .sh-map-actions a, .sh-map-actions button {
     border-top: 1px solid #111111 !important;
     border-right: 1px solid #111111 !important;
@@ -113,15 +114,18 @@ button, .btn, .btn-primary, [type="submit"], .sh-map-btn, .sh-promo-btn, .sh-map
     background-clip: padding-box !important;
 }
 
+/* ??????????????? ??????? ????? ??? ?????? ?? ????? */
 .sh-map-actions a, .sh-map-btn {
     border-radius: 50px !important;
 }
 
+/* ??????????????? ?????????? ????? ??? ????????? ?????? */
 .sh-promo-btn, button[type="submit"] {
     border-radius: 0 !important;
 }
 
-/* --- Final logo hover kill --- */
+/* --- FINAL LOGO HOVER KILL --- */
+/* Make all header links transparent by default */
 header a, header a:hover, header a:focus, header a:active, header div:hover {
     background-color: transparent !important;
     color: #111111 !important;
@@ -129,12 +133,14 @@ header a, header a:hover, header a:focus, header a:active, header div:hover {
     box-shadow: none !important;
 }
 
+/* Restore hover ONLY for navigation links */
 header nav a:hover, header .nav-pills a:hover, header .sh-mobile-header a:hover, header .sh-anchors a:hover {
     background-color: #111111 !important;
     color: #ffffff !important;
 }
 
-/* --- Ultimate header nuke --- */
+/* --- ULTIMATE HEADER NUKE --- */
+/* ??????? ????? ???, ???? ? ??????? ? ????? ? ????? */
 header, header *, header *:hover, header *:focus, header *:active {
     background-color: transparent !important;
     background-image: none !important;
@@ -142,16 +148,19 @@ header, header *, header *:hover, header *:focus, header *:active {
     border: none !important;
 }
 
+/* ?????????? ?????? ??? ?????? ??? ?????? ????????? ??? ????????? */
 header nav a:hover, header .nav-pills a:hover, header .sh-mobile-header a:hover, header .sh-anchors a:hover {
     background-color: #111111 !important;
     color: #ffffff !important;
 }
 
-/* --- Surgical logo & border fix --- */
+/* --- SURGICAL LOGO & BORDER FIX --- */
+/* 1. ?????????? ?????? ??????? ?????????? ????? (?? ???? ??? ??????? ???? border: none) */
 header .container {
     border-bottom: 1px solid #e5e5e5 !important;
 }
 
+/* 2. ?????? ??????? ????? ? ???????? (?? ?????? div.container, ? ?? ?????? ??????? header) */
 header .container > a[href="#hero"],
 header .container > a[href="#hero"]:hover,
 header .container > a[href="#hero"]:focus {
@@ -172,8 +181,7 @@ header .container > a[href="#hero"]:focus {
 @media (max-width: 1080px) { .sh-services-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .sh-services-grid, .sh-services-grid[data-cols="5"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 460px) { .sh-services-grid, .sh-services-grid[data-cols="5"] { grid-template-columns: 1fr; } }
-</style>
-<style id="sh-hero-media">
+</style><style id="sh-hero-media">
 /* Первый экран показывает сам сервис, а не пустое полотно:
    фото фасада фоном под тёмной подложкой, вертикальные отступы ужаты. */
 section#hero { padding: clamp(48px, 7vw, 88px) 0; }
@@ -199,8 +207,7 @@ section#hero.sh-has-photo-bg > .container { width: 100%; }
   section#hero .sh-photo-bg::after { background: linear-gradient(180deg,
     rgba(0,0,0,.80) 0%, rgba(0,0,0,.42) 42%, rgba(0,0,0,.88) 100%); }
 }
-</style>
-<style id="sh-photos-grid">
+</style><style id="sh-photos-grid">
 /* Галерея — ровная сетка, без дыры справа: 6 фото = 3x2, 4 = 2x2 */
 .sh-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 24px; min-width: 0; }
 .sh-photos[data-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -215,8 +222,7 @@ section#hero.sh-has-photo-bg > .container { width: 100%; }
   .sh-photos { grid-template-columns: 1fr; }
   .sh-photos img { aspect-ratio: 3 / 2; }
 }
-</style>
-<style id="sh-booking">
+</style><style id="sh-booking">
 /* Шапка едет вместе со страницей: телефон и «Записаться» всегда под рукой */
 header, .site-header, .header { position: sticky; top: 0; z-index: 60;
   background: var(--bg); backdrop-filter: blur(10px); }
@@ -300,8 +306,7 @@ html, body { max-width: 100%; }
   .sh-cta-bar a.ghost { border: 1px solid var(--line); color: var(--ink); }
   body { padding-bottom: 90px; }
 }
-</style>
-<style id="sh-contacts-map">
+</style><style id="sh-contacts-map">
 /* Адрес без карты — это адрес, который никто не найдёт */
 .sh-map { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 20px;
   margin-top: 32px; align-items: stretch; min-width: 0; }
@@ -482,7 +487,7 @@ h2, .section-title, section.section > .container > h2 {
     padding: 32px 24px !important;
 }
 
-/* === КРИТИЧЕСКИЙ МОБИЛЬНЫЙ ФИКС: убираем горизонтальный скролл на телефонах === */
+/* === КРИТИЧЕСКИЙ МОБИЛЬНЫЙ ФИКС: убираем горизонтальный скролл на телефонах */
 /* 1. Глобальный запрет на горизонтальный скролл */
 html, body { 
     overflow-x: hidden !important; 
@@ -649,7 +654,7 @@ img, iframe, video { max-width: 100% !important; height: auto !important; }
     body { padding-bottom: 0 !important; }
     .sh-cta-bar { padding-bottom: 20px !important; }
 
-    /* === УНИВЕРСАЛЬНАЯ ИНВЕРСИЯ КНОПОК: черный фон -> белый при ховере === */
+    /* === УНИВЕРСАЛЬНАЯ ИНВЕРСИЯ КНОПОК: черный фон -> белый при ховере */
     /* Базовое состояние всех основных кнопок */
     button, .btn, .btn-primary, [type="submit"], .sh-map-btn, .sh-promo-btn {
         background-color: #111111 !important;
@@ -913,7 +918,7 @@ img, iframe, video { max-width: 100% !important; height: auto !important; }
         background-color: #ffffff !important;
     }
 
-    /* 2. УБИРАЕМ УРОДСКИЙ ХОВЕР С ЛОГОТИПА И ТЕЛЕФОНА */
+    /* 2. УБИРАЕМ УРОДСКИЙ ХОВЕР С ЛОГО И ТЕЛЕФОНА */
     header > a, header .logo, header a[href^="tel:"] {
         background-color: transparent !important;
         color: #111111 !important;
@@ -936,20 +941,6 @@ img, iframe, video { max-width: 100% !important; height: auto !important; }
         border-radius: 50px !important;
     }
 
-    /* Убираем обрезку у контейнера с кнопками карты, чтобы нижняя рамка не пропадала */
-    .sh-map-actions, .sh-map, .sh-contacts-grid {
-        overflow: visible !important;
-    }
-
-    /* Возвращаем форму пилюли для круглых кнопок */
-    .sh-map-actions a, .sh-map-btn {
-        border-radius: 50px !important;
-    }
-    /* И квадратную для прямоугольных */
-    .sh-map-actions button, .sh-promo-btn {
-        border-radius: 0 !important;
-    }
-
     /* 4. ТЕЛЕФОН В ЗАПИСИ НЕ ОРАНЖЕВЫЙ */
     a[href^="tel:"]:hover, .sh-booking a[href^="tel:"]:hover {
         color: #111111 !important;
@@ -964,7 +955,7 @@ img, iframe, video { max-width: 100% !important; height: auto !important; }
     /* ==========================================
        ФИНАЛЬНЫЙ ОБЪЕДИНЕННЫЙ ФИКС (перебивает всё)
        ========================================== */
-    /* 1. УБИВАЕМ ЧЕРНЫЙ ХОВЕР У ЛОГОТИПА "АВТОБОКС 17" */
+    /* 1. УБИВАЕМ ЧЕРНЫЙ ХОВЕР У ЛОГОТИПА "АЛОСАРИ" */
     header > a:first-child, header .logo, header .brand, header a[href="/"] {
         background-color: transparent !important;
         color: #111111 !important;
@@ -997,7 +988,7 @@ img, iframe, video { max-width: 100% !important; height: auto !important; }
 </style>
 
 <style id="booking-call-fix">
-    /* Исправляем кнопки "Записаться" и "Позвонить" в форме записи */
+    /* ????????????? ?????? ?????? "?????????" ? ????? ?????? ?????? */
     .sh-booking a[href^="tel:"], 
     .sh-form a[href^="tel:"],
     form a[href^="tel:"],
@@ -1006,10 +997,10 @@ img, iframe, video { max-width: 100% !important; height: auto !important; }
         background-color: #111111 !important;
         color: #ffffff !important;
         border: 1px solid #111111 !important;
-        border-radius: 0 !important;
+        border-radius: 0 !important; /* ??????????, ??? "??????????" */
     }
 
-    /* Ховер: инверсия */
+    /* ??????? ????? ??? ??? */
     .sh-booking a[href^="tel:"]:hover, 
     .sh-form a[href^="tel:"]:hover,
     form a[href^="tel:"]:hover,
@@ -1019,6 +1010,8 @@ img, iframe, video { max-width: 100% !important; height: auto !important; }
         color: #111111 !important;
     }
 </style>
+
+
 
 
 
@@ -1109,9 +1102,9 @@ img, iframe, video { max-width: 100% !important; height: auto !important; }
                 <a href="#reviews">Отзывы</a>
                 <a href="#booking">Запись</a>
                 <a href="#contacts">Контакты</a></nav>
-      <a href="tel:+79312676737" style="color: #111111; text-decoration: none; font-weight: 600;">+7 (931) 267-67-37</a>
+      <a href="tel:79312676737" style="color: #111111; text-decoration: none; font-weight: 600;">+7 (931) 267-67-37</a>
     </div>
-  </header><nav class="sh-anchors" aria-label="Разделы страницы"><a href="#services">Услуги</a><a href="#promo">Акция</a><a href="#reviews">Отзывы</a><a href="#booking">Запись</a><a href="#contacts">Контакты</a></nav><script>(function(){var n=document.querySelector('.sh-anchors'),h=document.querySelector('header');if(!n||!h)return;function f(){n.style.top=h.offsetHeight+'px';document.documentElement.style.scrollPaddingTop=(h.offsetHeight+n.offsetHeight+8)+'px';}f();addEventListener('resize',f);var links=Array.prototype.slice.call(n.querySelectorAll('a'));var ids=links.map(function(a){return a.getAttribute('href').slice(1);});function setActive(id){links.forEach(function(a){a.classList.toggle('is-active',a.getAttribute('href')==='#'+id);});}var lock=0;links.forEach(function(a){a.addEventListener('click',function(){lock=Date.now()+1200;setActive(a.getAttribute('href').slice(1));});});function mark(){if(Date.now()<lock)return;var y=scrollY+h.offsetHeight+n.offsetHeight+40,cur=null;ids.forEach(function(id){var s=document.getElementById(id);if(s&&s.offsetTop<=y)cur=id;});setActive(cur);}mark();addEventListener('scroll',mark,{passive:true});})();</script><script>(function(){var headerNav=document.querySelector('header nav');var anchorsNav=document.querySelector('.sh-anchors');var mobileNav=document.querySelector('.nav-pills');var allNavs=[headerNav,anchorsNav,mobileNav].filter(Boolean);var links=[];allNavs.forEach(function(nav){if(nav){links=links.concat(Array.prototype.slice.call(nav.querySelectorAll('a')));}});var ids=links.map(function(a){return a.getAttribute('href').slice(1);});function setActive(id){links.forEach(function(a){a.classList.toggle('is-active',a.getAttribute('href')==='#'+id);});}var lock=0;links.forEach(function(a){a.addEventListener('click',function(){lock=Date.now()+1200;setActive(a.getAttribute('href').slice(1));});});function mark(){if(Date.now()<lock)return;var h=document.querySelector('header');var y=scrollY+(h?h.offsetHeight:0)+80,cur=null;ids...
+  </header><nav class="sh-anchors" aria-label="Разделы страницы"><a href="#services">Услуги</a><a href="#promo">Акция</a><a href="#reviews">Отзывы</a><a href="#booking">Запись</a><a href="#contacts">Контакты</a></nav><script>(function(){var n=document.querySelector('.sh-anchors'),h=document.querySelector('header');if(!n||!h)return;function f(){n.style.top=h.offsetHeight+'px';document.documentElement.style.scrollPaddingTop=(h.offsetHeight+n.offsetHeight+8)+'px';}f();addEventListener('resize',f);var links=Array.prototype.slice.call(n.querySelectorAll('a'));var ids=links.map(function(a){return a.getAttribute('href').slice(1);});function setActive(id){links.forEach(function(a){a.classList.toggle('is-active',a.getAttribute('href')==='#'+id);});}var lock=0;links.forEach(function(a){a.addEventListener('click',function(){lock=Date.now()+1200;setActive(a.getAttribute('href').slice(1));});});function mark(){if(Date.now()<lock)return;var y=scrollY+h.offsetHeight+n.offsetHeight+40,cur=null;ids.forEach(function(id){var s=document.getElementById(id);if(s&&s.offsetTop<=y)cur=id;});setActive(cur);}mark();addEventListener('scroll',mark,{passive:true});})();</script><script>(function(){var headerNav=document.querySelector('header nav');var anchorsNav=document.querySelector('.sh-anchors');var mobileNav=document.querySelector('.nav-pills');var allNavs=[headerNav,anchorsNav,mobileNav].filter(Boolean);var links=[];allNavs.forEach(function(nav){if(nav){links=links.concat(Array.prototype.slice.call(nav.querySelectorAll('a')));}});var ids=links.map(function(a){return a.getAttribute('href').slice(1);});function setActive(id){links.forEach(function(a){a.classList.toggle('is-active',a.getAttribute('href')==='#'+id);});}var lock=0;links.forEach(function(a){a.addEventListener('click',function(){lock=Date.now()+1200;setActive(a.getAttribute('href').slice(1));});});function mark(){if(Date.now()<lock)return;var h=document.querySelector('header');var y=scrollY+(h?h.offsetHeight:0)+80,cur=null;ids.forEach(function(id){var s=document.getElementById(id);if(s&&s.offsetTop<=y)cur=id;});setActive(cur);}mark();addEventListener('scroll',mark,{passive:true});})();</script>
   <section id="hero" >
     <div class="container">
       <div class="hero-grid">
@@ -1136,15 +1129,15 @@ img, iframe, video { max-width: 100% !important; height: auto !important; }
       <div class="sh-adv-grid grid-3">
         <div class="advantage-item">
           <h3>Качественный ремонт</h3>
+          <p class="muted">Легковой автосервис</p>
+        </div>
+        <div class="advantage-item">
+          <h3>Ремонт ходовой части автомобиля</h3>
           <p class="muted">Ремонт ходовой части автомобиля</p>
         </div>
         <div class="advantage-item">
           <h3>Ремонт бензиновых двигателей</h3>
           <p class="muted">Ремонт бензиновых двигателей</p>
-        </div>
-        <div class="advantage-item">
-          <h3>Ремонт дизельных двигателей</h3>
-          <p class="muted">Ремонт дизельных двигателей</p>
         </div>
       </div>
     </div>
@@ -1159,12 +1152,12 @@ img, iframe, video { max-width: 100% !important; height: auto !important; }
 <div class="sh-process-step"><span>03</span><p>Приезжаете на бесплатную диагностику.</p></div>
 <div class="sh-process-step"><span>04</span><p>Называем точную цену и делаем ремонт.</p></div>
 </div></div></section>
-  <section id="booking"><div class="container"><div class="sh-num" aria-hidden="true">05</div><h2>Записаться</h2><div class="accent-line"></div><div class="sh-booking" data-sh-booking="lead" data-api="" data-tg="https://t.me/avtoboks17" data-tel="79312676737" data-hours='{"start": 540, "end": 1200, "step": 30, "closed": [6]}'><form class="sh-booking-form" novalidate><label class="full">Услуга<select name="service"><option value="" data-min="60">Легковой автосервис · 60 мин</option><option value="" data-min="60">Ремонт ходовой части автомобиля · 60 мин</option><option value="" data-min="60">Ремонт бензиновых двигателей · 60 мин</option><option value="" data-min="60">Ремонт дизельных двигателей · 60 мин</option></select></label><label>Дата<input type="date" name="date" required></label><label>Время<select name="time" required></select></label><label>Имя<input type="text" name="name" placeholder="Как к вам обращаться" required></label><label>Телефон<input type="tel" name="phone" placeholder="+7 ..." required></label><button type="submit">Записаться</button><p class="sh-booking-status" role="status"></p></form><div class="sh-booking-cta"><a href="tel:+79312676737">Позвонить +7 (931) 267-67-37</a></div><p class="sh-booking-note">Перезвоним и подтвердим удобное время.</p></div></div></section><section id="contacts" class="section">
+  <section id="booking"><div class="container"><div class="sh-num" aria-hidden="true">05</div><h2>Записаться</h2><div class="accent-line"></div><div class="sh-booking" data-sh-booking="lead" data-api="" data-tg="https://t.me/avtoboks17" data-tel="79312676737" data-hours='{"start": 540, "end": 1200, "step": 30, "closed": [6]}'><form class="sh-booking-form" novalidate><label class="full">Услуга<select name="service"><option value="" data-min="60">Легковой автосервис · 60 мин</option><option value="" data-min="60">Ремонт ходовой части автомобиля · 60 мин</option><option value="" data-min="60">Ремонт бензиновых двигателей · 60 мин</option><option value="" data-min="60">Ремонт дизельных двигателей · 60 мин</option></select></label><label>Дата<input type="date" name="date" required></label><label>Время<select name="time" required></select></label><label>Имя<input type="text" name="name" placeholder="Как к вам обращаться" required></label><label>Телефон<input type="tel" name="phone" placeholder="+7 ..." required></label><button type="submit">Записаться</button><p class="sh-booking-status" role="status"></p></form><div class="sh-booking-cta"><a href="tel:79312676737">Позвонить +7 (931) 267-67-37</a></div><p class="sh-booking-note">Перезвоним и подтвердим удобное время.</p></div></div></section><section id="contacts" class="section">
     <div class="container"><div class="sh-num" aria-hidden="true">06</div>
       <h2>Контакты</h2>
       <div class="accent-line"></div>
       <p>Адрес: улица Электропультовцев, 7 лит АИ</p>
-      <a href="tel:+79312676737" style="color: var(--ink); text-decoration: none;">+7 (931) 267-67-37</a>
+      <a href="tel:79312676737" style="color: var(--ink); text-decoration: none;">+7 (931) 267-67-37</a>
     <div class="sh-schedule"><h3>График</h3><p class="muted">Ежедневно 09:00–21:00</p></div>
     <div class="sh-map">
       <div class="sh-map-frame" style="width: 100%; height: 320px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 14px; background: #f4f4f5; color: var(--muted); font-size: 15px;">
@@ -1172,16 +1165,17 @@ img, iframe, video { max-width: 100% !important; height: auto !important; }
       </div>
       <div class="sh-map-actions">
         <a class="sh-map-route" href="https://yandex.ru/maps/?rtext=~59.853872%2C30.392289&rtt=auto" target="_blank" rel="noopener">Построить маршрут в Навигаторе</a>
-        <a class="sh-map-call" href="tel:+79312676737">Позвонить +7 (931) 267-67-37</a>
+        <a class="sh-map-call" href="tel:79312676737">Позвонить +7 (931) 267-67-37</a>
         <a class="sh-map-link" href="https://yandex.ru/maps/?text=%D1%83%D0%BB%D0%B8%D1%86%D0%B0+%D0%AD%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BF%D1%83%D0%BB%D1%8C%D1%82%D0%BE%D0%B2%D1%86%D0%B5%D0%B2%2C+7+%D0%BB%D0%B8%D1%82+%D0%90%D0%98&z=17&l=map" target="_blank" rel="noopener">Открыть в Яндекс.Картах</a>
       </div>
     </div></div>
   </section>
   <footer class="section"> <div class="container" style="display: flex; justify-content: space-between; align-items: center;"><p>&copy; 2026 Автобокс 17</p></div> </footer>
-<div class="sh-cta-bar"><a class="primary" href="#booking">Записаться</a><a class="ghost" href="tel:+79312676737">Позвонить</a></div><div class="sh-demo-watermark">DEMO — SiteHunter</div><script id="sh-ui-script">
+<div class="sh-cta-bar"><a class="primary" href="#booking">Записаться</a><a class="ghost" href="tel:79312676737">Позвонить</a></div><div class="sh-demo-watermark">DEMO — SiteHunter</div><script id="sh-ui-script">
 /* Данные сайта. Собраны генератором из карточки компании — правь их здесь
    только для ручной сборки, иначе при следующей генерации они перезапишутся. */
-window.SITE_CONFIG = {"name": "Автобокс 17", "phone": {"display": "+7 (931) 267-67-37", "intl": "79312676737"}, "address": "улица Электропультовцев, 7 лит АИ", "city": "", "hours": "", "coords": {"lat": 59.853872, "lon": 30.392289}, "services": [{"id": "", "name": "Легковой автосервис", "price": null, "durationMin": 60}, {"id": "", "name": "Ремонт ходовой части автомобиля", "price": null, "durationMin": 60}, {"id": "", "name": "Ремонт бензиновых двигателей", "price": null, "durationMin": 60}, {"id": "", "name": "Ремонт дизельных двигателей", "price": null, "durationMin": 60}], "promo": {"title": "Первичная диагностика — в подарок при записи на ремонт", "text": "Проверим автомобиль на подъёмнике и составим честный список работ: покажем, что требует внимания сейчас, а что ещё спокойно походит."}, "photos": [], "reviews": [{"source": "Диагностика и ТО", "text": "Полная проверка автомобиля перед сезоном или покупкой: ходовая, двигатель, электроника, уровни технических жидкостей."}, {"source": "Ремонт ходовой части", "text": "Замена амортизаторов, рычагов, стоек стабилизатора, подшипников ступиц, развал-схождение — работаем по каталогу производителя."}, {"source": "Ремонт двигателя и коробки", "text": "От замены масла и свечей до капитального ремонта ДВС, АКПП и МКПП — честные сроки и гарантия на работы."}], "telegram": "https://t.me/avtoboks17", "messenger": {"label": "Написать в Telegram", "url": "https://t.me/avtoboks17"}, "booking": {"mode": "lead", "endpoint": ""}, "toast": {"title": "Заявка принята", "text": "Сообщение с заявкой готово — отправьте его в открывшемся чате Telegram.", "durationMs": 8000}};
+window.SITE_CONFIG = {"name":"Автобокс 17","phone":{"display":"+7 (931) 267-67-37","intl":"79312676737"},"address":"улица Электропультовцев, 7 лит АИ","city":"","hours":"","coords":{"lat":59.853872,"lon":30.392289},"services":[{"id":"","name":"Легковой автосервис","price":null,"durationMin":60},{"id":"","name":"Ремонт ходовой части автомобиля","price":null,"durationMin":60},{"id":"","name":"Ремонт бензиновых двигателей","price":null,"durationMin":60},{"id":"","name":"Ремонт дизельных двигателей","price":null,"durationMin":60}],"promo":{"title":"Первичная диагностика — в подарок при записи на ремонт","text":"Проверим автомобиль на подъёмнике и составим честный список работ: покажем, что требует внимания сейчас, а что ещё спокойно походит."},"photos":[],"reviews":[{"source":"Диагностика и ТО","text":"Полная проверка автомобиля перед сезоном или покупкой: ходовая, двигатель, электроника, уровни технических жидкостей."},{"source":"Ремонт ходовой части","text":"Замена амортизаторов, рычагов, стоек стабилизатора, подшипников ступиц, развал-схождение — работаем по каталогу производителя."},{"source":"Ремонт двигателя и коробки","text":"От замены масла и свечей до капитального ремонта ДВС, АКПП и МКПП — честные сроки и гарантия на работы."}],"telegram":"https://t.me/avtoboks17","messenger":{"label":"Написать в Telegram","url":"https://t.me/avtoboks17"},"booking":{"mode":"lead","endpoint":""},"toast":{"title":"Заявка принята","text":"Сообщение с заявкой готово — отправьте его в открывшемся чате Telegram.","durationMs":8000}};
+
 
 (function () {
   var C = window.SITE_CONFIG || {};
@@ -1213,7 +1207,8 @@ window.SITE_CONFIG = {"name": "Автобокс 17", "phone": {"display": "+7 (9
     if (mapFrame && mapFrame.getAttribute('src') !== embed) mapFrame.setAttribute('src', embed);
     if (routeLink && routeLink.getAttribute('href') !== route) routeLink.setAttribute('href', route);
   }
-</script>
+
+})();</script>
 
 </body>
 </html>
