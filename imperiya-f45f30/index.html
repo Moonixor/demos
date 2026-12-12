@@ -121,6 +121,19 @@ button, .btn, .btn-primary, [type="submit"], .sh-map-btn, .sh-promo-btn, .sh-map
     border-radius: 0 !important;
 }
 
+/* --- Final logo hover kill --- */
+header a, header a:hover, header a:focus, header a:active, header div:hover {
+    background-color: transparent !important;
+    color: #111111 !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+header nav a:hover, header .nav-pills a:hover, header .sh-mobile-header a:hover, header .sh-anchors a:hover {
+    background-color: #111111 !important;
+    color: #ffffff !important;
+}
+
 /* --- Ultimate header nuke --- */
 header, header *, header *:hover, header *:focus, header *:active {
     background-color: transparent !important;
@@ -150,7 +163,7 @@ header .container > a[href="#hero"]:focus {
 }
 </style>
 <style id="sh-services-grid">
-/* Колонки подбираются под число услуг */
+/* Колонки подбираются под число услуг: 10 услуг = 5x2 без дыры справа */
 .sh-services-grid { display: grid; gap: 22px; margin-top: 28px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .sh-services-grid[data-cols="5"] { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .sh-services-grid[data-cols="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -159,8 +172,10 @@ header .container > a[href="#hero"]:focus {
 @media (max-width: 1080px) { .sh-services-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .sh-services-grid, .sh-services-grid[data-cols="5"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 460px) { .sh-services-grid, .sh-services-grid[data-cols="5"] { grid-template-columns: 1fr; } }
-</style><style id="sh-hero-media">
-/* Первый экран показывает сам сервис, а не пустое полотно */
+</style>
+<style id="sh-hero-media">
+/* Первый экран показывает сам сервис, а не пустое полотно:
+   фото фасада фоном под тёмной подложкой, вертикальные отступы ужаты. */
 section#hero { padding: clamp(48px, 7vw, 88px) 0; }
 section#hero.sh-has-photo-bg { position: relative; isolation: isolate; display: flex;
   align-items: center; background-image: none; min-height: min(88vh, 780px); }
@@ -178,15 +193,19 @@ section#hero.sh-has-photo-bg > .container { width: 100%; }
 @media (max-width: 720px) {
   section#hero { padding: 40px 0 48px; }
   section#hero.sh-has-photo-bg { min-height: 0; }
+  /* На телефоне текст занимает всю ширину: диагональ уводит фото в чёрное.
+     Делаем вертикальную подложку и чуть проявляем снимок в середине. */
   section#hero .sh-photo-bg img { opacity: .70; }
   section#hero .sh-photo-bg::after { background: linear-gradient(180deg,
     rgba(0,0,0,.80) 0%, rgba(0,0,0,.42) 42%, rgba(0,0,0,.88) 100%); }
 }
-</style><style id="sh-photos-grid">
-/* Галерея — ровная сетка, без дыры справа */
+</style>
+<style id="sh-photos-grid">
+/* Галерея — ровная сетка, без дыры справа: 6 фото = 3x2, 4 = 2x2 */
 .sh-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 24px; min-width: 0; }
 .sh-photos[data-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .sh-photos[data-cols="1"] { grid-template-columns: 1fr; }
+/* Пять кадров: первый занимает две ячейки — снова два полных ряда */
 .sh-photos[data-cols="3"] > :first-child:nth-last-child(5) { grid-column: span 2; }
 .sh-photos figure { margin: 0; min-width: 0; }
 .sh-photos img { width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover;
@@ -196,7 +215,8 @@ section#hero.sh-has-photo-bg > .container { width: 100%; }
   .sh-photos { grid-template-columns: 1fr; }
   .sh-photos img { aspect-ratio: 3 / 2; }
 }
-</style><style id="sh-booking">
+</style>
+<style id="sh-booking">
 /* Шапка едет вместе со страницей: телефон и «Записаться» всегда под рукой */
 header, .site-header, .header { position: sticky; top: 0; z-index: 60;
   background: var(--bg); backdrop-filter: blur(10px); }
@@ -223,6 +243,7 @@ header, .site-header, .header { position: sticky; top: 0; z-index: 60;
 .sh-booking-list { list-style: none; padding: 0; margin: 14px 0 0; display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 6px 20px; font-size: 14px; color: var(--muted); }
 .sh-booking-list li::before { content: "—"; margin-right: 8px; opacity: .5; }
+/* Ссылки на телефон не должны выглядеть дефолтной синей ссылкой нигде, включая подвал */
 a[href^="tel:"] { color: inherit; text-decoration: none; }
 #contacts a[href^="tel:"], #contacts a[href^="mailto:"] { color: var(--ink); }
 #contacts a[href^="tel:"]:hover, #contacts a[href^="mailto:"]:hover { text-decoration: underline; }
@@ -236,14 +257,17 @@ a[href^="tel:"] { color: inherit; text-decoration: none; }
 .sh-example-note { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
 .sh-example-tag { font-size: 11px; padding: 1px 6px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
 .sh-hours { margin-top: 18px; font-size: 14px; color: var(--muted); }
+/* Сетку галереи задаёт блок sh-photos: здесь только мобильная страховка */
 .sh-promo { border: 1px solid #111111; border-radius: 14px; padding: 22px; margin-top: 24px; display: flex; gap: 18px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
 .sh-promo h3 { margin: 0 0 6px; font-size: 18px; }
 .sh-promo p { margin: 0; color: var(--muted); font-size: 14px; }
 .sh-promo a { padding: 12px 22px; border-radius: 999px; background: #111111; color: #ffffff; text-decoration: none; font-weight: 600; white-space: nowrap; }
 .sh-services-grid { display: grid; gap: 22px; margin-top: 28px; }
+/* Сетку услуг задаёт блок услуг: число колонок подбирается под прайс */
 .sh-svc h3 { font-size: 19px; margin: 0 0 8px; }
 .sh-svc-meta { margin: 0; font-size: 14px; color: #555555; }
 .sh-cta-bar { display: none; }
+/* Меню разделов в шапке: на телефоне прячется, в полосе — кнопка */
 .sh-anchors { display: none; }
 @media (max-width: 720px) {
   .sh-anchors { display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch;
@@ -251,7 +275,7 @@ a[href^="tel:"] { color: inherit; text-decoration: none; }
     padding: 8px 12px; border-bottom: 1px solid var(--line); background: var(--bg); scrollbar-width: none; }
   .sh-anchors::-webkit-scrollbar { display: none; }
   .sh-anchors a { flex: 0 0 auto; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px;
-    font-size: 13px; color: var(--ink); text-decoration: none; white-space: nowrap;
+    font-size: 13px; color: var(--ink); text-decoration: none; white-space: nowrap.
     -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none;
     transition: background-color .12s ease, color .12s ease, border-color .12s ease; }
   .sh-anchors a:focus:not(:focus-visible) { outline: none; }
@@ -262,6 +286,8 @@ a[href^="tel:"] { color: inherit; text-decoration: none; }
   html { scroll-padding-top: 96px; }
 }
 html { scroll-behavior: smooth; }
+/* Ничто не должно распирать страницу вбок. overflow-x на body ломает sticky-шапку,
+   поэтому боремся не обрезанием, а box-sizing и min-width у сеток. */
 html, body { max-width: 100%; }
 .sh-photos, .sh-reviews, .sh-services-grid, .sh-booking-form, .section, .container { min-width: 0; }
 @media (max-width: 640px) { .sh-booking-form { grid-template-columns: 1fr; } }
@@ -357,7 +383,7 @@ a:hover, nav a:hover, .nav a:hover, header a:hover, .sh-anchors a:hover, .sh-boo
 .sh-process-grid { display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 20px !important; }
 @media (max-width: 768px) { .sh-process-grid { grid-template-columns: 1fr !important; } }
 
-/* 4. КАРТА — убиваем инвертирующий фильтр, задаем фон */
+/* 4. КАРТА — убиваем инвертирующий фильтр, задаем фон (дубликат для надежности) */
 .sh-map-frame { filter: none !important; background: #f4f4f5 !important; }
 
 /* === ФИНАЛЬНЫЕ БАГФИКСЫ === */
@@ -369,7 +395,7 @@ header nav a { margin: 0 !important; }
 /* 2. ЦВЕТ ТЕЛЕФОНА В ШАПКЕ — строгий черный */
 header a[href^="tel:"] { color: #111111 !important; font-weight: 600 !important; }
 
-/* 3. НАЛОЖЕНИЕ ЗАГОЛОВКА H2 */
+/* 3. НАЛОЖЕНИЕ ЗАГОЛОВКА H2 (ПРЕИМУЩЕСТВА, УСЛУГИ и т.д.) */
 h2, .section-title, section.section > .container > h2 { 
     line-height: 1.1 !important; 
     margin-bottom: 48px !important; 
@@ -429,7 +455,7 @@ h2, .section-title, section.section > .container > h2 {
 .sh-anchors a.is-active, .sh-anchors a:active { background: #111111 !important; color: #ffffff !important; border-color: #111111 !important; }
 .sh-cta-bar a.primary { background: #111111 !important; color: #ffffff !important; }
 
-/* === ИСПРАВЛЕНИЕ 1: КНОПКА "ПОСТРОИТЬ МАРШРУТ" — белый текст на черном фоне === */
+/* === ИСПРАВЛЕНИЕ 1: КНОПКА "ПОСТРОИТЬ МАРШРУТ" — белый текст на черном фоне */
 .sh-map-route {
     color: #ffffff !important;
     background-color: #111111 !important;
@@ -441,7 +467,7 @@ h2, .section-title, section.section > .container > h2 {
     border: none !important;
 }
 
-/* === ИСПРАВЛЕНИЕ 2: ТИПОГРАФИКА ЦИФР В БЛОКЕ "КАК МЫ РАБОТАЕМ" === */
+/* === ИСПРАВЛЕНИЕ 2: ТИПОГРАФИКА ЦИФР В БЛОКЕ "КАК МЫ РАБОТАЕМ" */
 .sh-process-step span {
     font-size: 40px !important;
     font-weight: 900 !important;
@@ -451,6 +477,7 @@ h2, .section-title, section.section > .container > h2 {
     margin-bottom: 20px !important;
     letter-spacing: -1px !important;
 }
+/* Добавь воздуха карточкам */
 .sh-process-step {
     padding: 32px 24px !important;
 }
@@ -528,7 +555,7 @@ img, iframe, video { max-width: 100% !important; height: auto !important; }
         word-break: normal !important; 
         overflow-wrap: break-word !important;
         hyphens: none !important;
-        line-height: 1.2 !important;
+        line-height: 1.2 !important.
     }
 
     /* 2. Прячем правую колонку в Hero (список услуг), она дублируется ниже */
@@ -540,108 +567,108 @@ img, iframe, video { max-width: 100% !important; height: auto !important; }
     header { 
         flex-direction: column !important; 
         align-items: flex-start !important; 
-        gap: 10px !important;
+        gap: 10px !important.
     }
     /* Скрываем десктопное текстовое меню, оставляем только кнопки-пилюли */
     header nav:not(.sh-mobile-header) { 
-        display: none !important; 
+        display: none !important. 
     }
     /* Если есть дублирующее меню-пилюли, оставляем его, но делаем перенос */
     .sh-mobile-header, .nav-pills {
         display: flex !important;
         flex-wrap: wrap !important;
         gap: 8px !important;
-        width: 100% !important;
+        width: 100% !important.
     }
     /* Телефон в шапке делаем нормальным */
     header a[href^="tel:"] {
-        font-size: 16px !important;
-        white-space: nowrap !important;
+        font-size: 16px !important.
+        white-space: nowrap !important.
     }
 
     /* 4. Отступ снизу, чтобы плашка не перекрывала контент */
     body { 
-        padding-bottom: 90px !important; 
+        padding-bottom: 90px !important. 
     }
 
     /* 5. Hover-эффект для кнопок навигации (пилюли) */
     header nav a, .sh-mobile-header a, .nav-pills a {
-        transition: background-color 0.3s ease, color 0.3s ease !important;
+        transition: background-color 0.3s ease, color 0.3s ease !important.
     }
-    header nav a:hover, .sh-mobile_header a:hover, .nav-pills a:hover {
-        background-color: #111111 !important;
-        color: #ffffff !important;
+    header nav a:hover, .sh-mobile-header a:hover, .nav-pills a:hover {
+        background-color: #111111 !important.
+        color: #ffffff !important.
     }
 
     /* 6. Жесткий ховер для ВСЕХ ссылок в header и nav (перебиваем глобальные правила) */
     header a, header button, nav a, nav button, .sh-anchors a, .sh-anchors button {
-        transition: background-color 0.3s ease, color 0.3s ease !important;
+        transition: background-color 0.3s ease, color 0.3s ease !important.
     }
     header a:hover, header button:hover, nav a:hover, nav button:hover, .sh-anchors a:hover, .sh-anchors button:hover {
-        background-color: #111111 !important;
-        color: #ffffff !important;
-        text-decoration: none !important;
-        border-color: #111111 !important;
+        background-color: #111111 !important.
+        color: #ffffff !important.
+        text-decoration: none !important.
+        border-color: #111111 !important.
     }
 
     /* === ФИНАЛЬНАЯ ЗАЧИСТКА: 4 критичных фикса === */
     /* 1. Убираем «60 мин» из ВСЕХ карточек услуг */
-    .sh-svc-meta, .time, .duration { display: none !important; }
+    .sh-svc-meta, .time, .duration { display: none !important. }
 
     /* 2. Убираем дублирующий график из блока задач */
-    .sh-hours { display: none !important; }
+    .sh-hours { display: none !important. }
 
     /* 3. Чиним блок контактов: карта + кнопки в колонку */
     .sh-map, .sh-contacts-grid, .map-container { 
         display: flex !important; 
         flex-direction: column !important; 
-        height: auto !important; 
-        max-height: none !important;
-        overflow: visible !important; 
-        gap: 20px !important;
+        height: auto !important. 
+        max-height: none !important.
+        overflow: visible !important. 
+        gap: 20px !important.
     }
-    .sh-map-frame { height: 250px !important; margin-bottom: 0 !important; }
+    .sh-map-frame { height: 250px !important. margin-bottom: 0 !important. }
     .sh-map-actions { 
-        display: flex !important; 
-        flex-direction: column !important; 
-        gap: 12px !important; 
-        width: 100% !important;
+        display: flex !important. 
+        flex-direction: column !important. 
+        gap: 12px !important. 
+        width: 100% !important.
     }
     .sh-map-actions a, .sh-map-btn, .sh-contacts-grid button, .sh-contacts-grid a[class*="btn"] {
-        width: 100% !important;
-        margin-left: 0 !important;
-        text-align: center !important;
+        width: 100% !important.
+        margin-left: 0 !important.
+        text-align: center !important.
     }
 
     /* 4. Убираем гигантскую пустоту внизу */
     footer, body, .section:last-of-type { 
-        min-height: auto !important; 
-        height: auto !important; 
-        padding-bottom: 20px !important; 
+        min-height: auto !important. 
+        height: auto !important. 
+        padding-bottom: 20px !important. 
     }
-    body { padding-bottom: 0 !important; }
-    .sh-cta-bar { padding-bottom: 20px !important; }
+    body { padding-bottom: 0 !important. }
+    .sh-cta-bar { padding-bottom: 20px !important. }
 
     /* === УНИВЕРСАЛЬНАЯ ИНВЕРСИЯ КНОПОК: черный фон -> белый при ховере === */
     /* Базовое состояние всех основных кнопок */
     button, .btn, .btn-primary, [type="submit"], .sh-map-btn, .sh-promo-btn {
-        background-color: #111111 !important;
-        color: #ffffff !important;
-        border: 1px solid #111111 !important;
-        transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease !important;
-        cursor: pointer !important;
+        background-color: #111111 !important.
+        color: #ffffff !important.
+        border: 1px solid #111111 !important.
+        transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease !important.
+        cursor: pointer !important.
     }
 
     /* Инверсия при наведении (белый фон, черный текст) */
     button:hover, .btn:hover, .btn-primary:hover, [type="submit"]:hover, .sh-map-btn:hover, .sh-promo-btn:hover {
-        background-color: #ffffff !important;
-        color: #111111 !important;
-        border: 1px solid #111111 !important;
+        background-color: #ffffff !important.
+        color: #111111 !important.
+        border: 1px solid #111111 !important.
     }
 
     /* На случай, если внутри кнопки есть тег span или a, они тоже должны менять цвет */
     button:hover *, .btn:hover *, .btn-primary:hover * {
-        color: #111111 !important;
+        color: #111111 !important.
     }
 
     /* ==========================================
@@ -649,55 +676,55 @@ img, iframe, video { max-width: 100% !important; height: auto !important; }
        ========================================== */
     /* 1. ВСЕ КНОПКИ (Черные по умолчанию) */
     button, .btn, .btn-primary, [type="submit"], .sh-map-btn, .sh-promo-btn, .hero a, .sh-cta-bar a, .sh-cta-bar button {
-        background-color: #111111 !important;
-        color: #ffffff !important;
-        border: 1px solid #111111 !important;
-        transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease !important;
-        cursor: pointer !important;
-        text-decoration: none !important;
+        background-color: #111111 !important.
+        color: #ffffff !important.
+        border: 1px solid #111111 !important.
+        transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease !important.
+        cursor: pointer !important.
+        text-decoration: none !important.
     }
 
     /* Инверсия при наведении для черных кнопок */
     button:hover, .btn:hover, .btn-primary:hover, [type="submit"]:hover, .sh-map-btn:hover, .sh-promo-btn:hover, .hero a:hover {
-        background-color: #ffffff !important;
-        color: #111111 !important;
-        border: 1px solid #111111 !important;
+        background-color: #ffffff !important.
+        color: #111111 !important.
+        border: 1px solid #111111 !important.
     }
 
     /* Текст внутри кнопок тоже должен инвертироваться (на случай вложенных span/иконок) */
     button:hover *, .btn:hover *, .btn-primary:hover *, .hero a:hover * {
-        color: #111111 !important;
+        color: #111111 !important.
     }
 
     /* 2. БЕЛЫЕ КНОПКИ (Например, "Позвонить" внизу и в контактах) */
     .sh-cta-bar a:nth-child(2), .sh-cta-bar button:nth-child(2), .sh-contacts-grid a[class*="outline"], .sh-map-actions a:nth-child(2) {
-        background-color: #ffffff !important;
-        color: #111111 !important;
-        border: 1px solid #111111 !important;
+        background-color: #ffffff !important.
+        color: #111111 !important.
+        border: 1px solid #111111 !important.
     }
 
     /* Инверсия для белых кнопок (становятся черными) */
     .sh-cta-bar a:nth-child(2):hover, .sh-cta-bar button:nth-child(2):hover, .sh-contacts-grid a[class*="outline"]:hover, .sh-map-actions a:nth-child(2):hover {
-        background-color: #111111 !important;
-        color: #ffffff !important;
+        background-color: #111111 !important.
+        color: #ffffff !important.
     }
 
     /* 3. ССЫЛКИ "ЗАПИСАТЬСЯ →" В УСЛУГАХ (Превращаем в кнопки) */
     .sh-svc a, .sh-svc-link, .sh-svc .btn-link {
-        display: inline-block !important;
-        padding: 10px 20px !important;
-        margin-top: 16px !important;
-        background-color: #111111 !important;
-        color: #ffffff !important;
-        border: 1px solid #111111 !important;
-        transition: background-color 0.3s ease, color 0.3s ease !important;
-        text-decoration: none !important;
-        font-weight: 500 !important;
+        display: inline-block !important.
+        padding: 10px 20px !important.
+        margin-top: 16px !important.
+        background-color: #111111 !important.
+        color: #ffffff !important.
+        border: 1px solid #111111 !important.
+        transition: background-color 0.3s ease, color 0.3s ease !important.
+        text-decoration: none !important.
+        font-weight: 500 !important.
     }
 
     .sh-svc a:hover, .sh-svc-link:hover, .sh-svc .btn-link:hover {
-        background-color: #ffffff !important;
-        color: #111111 !important;
+        background-color: #ffffff !important.
+        color: #111111 !important.
     }
 
     /* ==========================================
@@ -705,70 +732,70 @@ img, iframe, video { max-width: 100% !important; height: auto !important; }
        ========================================== */
     /* 1. ПРИНУДИТЕЛЬНЫЙ ПЛАВНЫЙ ПЕРЕХОД ДЛЯ ВСЕГО */
     a, button, .btn, [type="submit"], .sh-svc a, .sh-promo-btn, .sh-map-btn, .hero a, .sh-map-actions a {
-        transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, text-decoration-color 0.3s ease !important;
-        text-decoration: none !important;
+        transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, text-decoration-color 0.3s ease !important.
+        text-decoration: none !important.
     }
 
     /* 2. ССЫЛКИ "ЗАПИСАТЬСЯ →" В УСЛУГАХ */
     .sh-svc a {
-        display: inline-block !important;
-        padding: 8px 16px !important;
-        margin-top: 12px !important;
-        background-color: #111111 !important;
-        color: #ffffff !important;
-        border: 1px solid #111111 !important;
+        display: inline-block !important.
+        padding: 8px 16px !important.
+        margin-top: 12px !important.
+        background-color: #111111 !important.
+        color: #ffffff !important.
+        border: 1px solid #111111 !important.
     }
     .sh-svc a:hover {
-        background-color: #ffffff !important;
-        color: #111111 !important;
+        background-color: #ffffff !important.
+        color: #111111 !important.
     }
 
     /* 3. КНОПКА "ПОЗВОНИТЬ" ПОД КАРТОЙ (И ВНИЗУ) */
     /* Убираем дефолтное подчеркивание ссылок, которое бесит */
     a[href^="tel:"], .sh-map-actions a, .sh-cta-bar a, .sh-cta-bar button {
-        text-decoration: none !important;
+        text-decoration: none !important.
     }
     /* Заставляем кнопку "Позвонить" под картой инвертироваться */
     .sh-map-actions a {
-        background-color: #ffffff !important;
-        color: #111111 !important;
-        border: 1px solid #111111 !important;
-        padding: 14px 24px !important;
-        display: inline-flex !important;
-        justify-content: center !important;
-        align-items: center !important;
+        background-color: #ffffff !important.
+        color: #111111 !important.
+        border: 1px solid #111111 !important.
+        padding: 14px 24px !important.
+        display: inline-flex !important.
+        justify-content: center !important.
+        align-items: center !important.
     }
     .sh-map-actions a:hover {
-        background-color: #111111 !important;
-        color: #ffffff !important;
-        text-decoration: none !important;
+        background-color: #111111 !important.
+        color: #ffffff !important.
+        text-decoration: none !important.
     }
 
     /* 4. ОСТАЛЬНЫЕ ЧЕРНЫЕ КНОПКИ */
     button, [type="submit"], .sh-promo-btn, .hero a {
-        background-color: #111111 !important;
-        color: #ffffff !important;
-        border: 1px solid #111111 !important;
+        background-color: #111111 !important.
+        color: #ffffff !important.
+        border: 1px solid #111111 !important.
     }
     button:hover, [type="submit"]:hover, .sh-promo-btn:hover, .hero a:hover {
-        background-color: #ffffff !important;
-        color: #111111 !important;
+        background-color: #ffffff !important.
+        color: #111111 !important.
     }
 
     /* 5. УБРАТЬ ПОДЧЕРКИВАНИЕ У ССЫЛОК "ЗАПИСАТЬСЯ →" В КАРТОЧКАХ УСЛУГ */
     .sh-svc a, .sh-svc a:hover, .sh-svc a:focus, .sh-svc a:active {
-        text-decoration: none !important;
+        text-decoration: none !important.
         
     }
 
     /* 6. УБРАТЬ ВЫДЕЛЕНИЕ ТЕКСТА В ШАПКЕ (синий фон при клике/тапе) */
     header a, header .logo, header a[href^="tel:"], nav a, .sh-mobile-header a {
-        user-select: none !important;
-        -webkit-user-select: none !important;
-        -moz-user-select: none !important;
-        -ms-user-select: none !important;
-        outline: none !important;
-        -webkit-tap-highlight-color: transparent !important;
+        user-select: none !important.
+        -webkit-user-select: none !important.
+        -moz-user-select: none !important.
+        -ms-user-select: none !important.
+        outline: none !important.
+        -webkit-tap-highlight-color: transparent !important.
     }
 
     /* ==========================================
@@ -783,18 +810,18 @@ img, iframe, video { max-width: 100% !important; height: auto !important; }
     .hero a, .hero a:hover,
     header a, header a:hover,
     nav a, nav a:hover {
-        text-decoration: none !important;
-        text-decoration-line: none !important;
-        text-decoration-style: none !important;
-        text-decoration-color: transparent !important;
+        text-decoration: none !important.
+        text-decoration-line: none !important.
+        text-decoration-style: none !important.
+        text-decoration-color: transparent !important.
         
-        box-shadow: none !important;
+        box-shadow: none !important.
     }
 
     /* Оставляем инверсию цветов при наведении (как мы настраивали ранее) */
     header nav a:hover, .sh-mobile-header a:hover, .sh-svc a:hover {
-        background-color: #111111 !important;
-        color: #ffffff !important;
+        background-color: #111111 !important.
+        color: #ffffff !important.
     }
 
     /* ==========================================
@@ -802,27 +829,27 @@ img, iframe, video { max-width: 100% !important; height: auto !important; }
        ========================================== */
     /* 1. КНОПКИ — полная рамка 1px #111, БЕЗ border-bottom: none */
     button, .btn, .btn-primary, .sh-promo-btn, .sh-map-btn {
-        border: 1px solid #111111 !important;
-        border-bottom: 1px solid #111111 !important;
+        border: 1px solid #111111 !important.
+        border-bottom: 1px solid #111111 !important.
     }
 
     /* 2. УБРАТЬ ПОДЧЕРКИВАНИЕ У .sh-promo-btn (кнопка в "Первичной диагностике") */
     .sh-promo-btn, .sh-promo-btn:hover, .sh-promo-btn:focus, .sh-promo-btn * {
-        text-decoration: none !important;
-        text-decoration-line: none !important;
+        text-decoration: none !important.
+        text-decoration-line: none !important.
     }
 
     /* 3. ГЛОБАЛЬНЫЕ ССЫЛКИ — text-decoration: none, НО не ломаем border у кнопок */
     a:not(button):not(.btn):not(.btn-primary):not(.sh-promo-btn):not(.sh-map-btn) {
-        text-decoration: none !important;
-        text-decoration-line: none !important;
-        text-decoration-style: none !important;
-        text-decoration-color: transparent !important;
+        text-decoration: none !important.
+        text-decoration-line: none !important.
+        text-decoration-style: none !important.
+        text-decoration-color: transparent !important.
         
-        box-shadow: none !important;
+        box-shadow: none !important.
     }
     a:not(button):not(.btn):not(.btn-primary):not(.sh-promo-btn):not(.sh-map-btn):hover {
-        text-decoration: none !important;
+        text-decoration: none !important.
     }
 
     /* ==========================================
@@ -830,39 +857,39 @@ img, iframe, video { max-width: 100% !important; height: auto !important; }
        ========================================== */
     /* 1. ЛИПКАЯ ШАПКА И МЕНЮ (STICKY) */
     header {
-        position: sticky !important;
-        top: 0 !important;
-        z-index: 1000 !important;
-        background-color: #ffffff !important;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.05) !important;
+        position: sticky !important.
+        top: 0 !important.
+        z-index: 1000 !important.
+        background-color: #ffffff !important.
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05) !important.
     }
     /* Делаем блок с капсулами (кнопками-пилюлями) тоже липким, прямо под шапкой */
     .sh-mobile-header, .nav-pills {
-        position: sticky !important;
-        top: 60px !important;
-        z-index: 999 !important;
-        background-color: #ffffff !important;
+        position: sticky !important.
+        top: 60px !important.
+        z-index: 999 !important.
+        background-color: #ffffff !important.
     }
 
     /* 2. ЗАПРЕТ ВЫДЕЛЕНИЯ ТЕКСТА И СИНЕГО ФОНА */
     header, nav, .sh-anchors, .sh-mobile-header, header *, nav *, .sh-anchors * {
-        user-select: none !important;
-        -webkit-user-select: none !important;
-        -moz-user-select: none !important;
-        -ms-user-select: none !important;
-        outline: none !important;
-        -webkit-tap-highlight-color: transparent !important;
+        user-select: none !important.
+        -webkit-user-select: none !important.
+        -moz-user-select: none !important.
+        -ms-user-select: none !important.
+        outline: none !important.
+        -webkit-tap-highlight-color: transparent !important.
     }
 
     /* 3. ТЕЛЕФОН В КОНТАКТАХ (УБИРАЕМ ПОДЧЕРКИВАНИЕ, ОРАНЖЕВЫЙ ХОВЕР) */
     a[href^="tel:"] {
-        text-decoration: none !important;
+        text-decoration: none !important.
         
-        transition: color 0.3s ease !important;
+        transition: color 0.3s ease !important.
     }
     a[href^="tel:"]:hover {
-        color: #f59e0b !important;
-        text-decoration: none !important;
+        color: #f59e0b !important.
+        text-decoration: none !important.
     }
 
     /* ==========================================
@@ -870,68 +897,68 @@ img, iframe, video { max-width: 100% !important; height: auto !important; }
        ========================================== */
     /* 1. ПОЧИНКА ЛИПКОЙ ШАПКИ (Sticky) */
     html, body {
-        overflow-x: clip !important;
+        overflow-x: clip !important.
     }
     header {
-        position: sticky !important;
-        top: 0 !important;
-        z-index: 1000 !important;
-        background-color: #ffffff !important;
-        border-bottom: 1px solid #e5e5e5 !important;
+        position: sticky !important.
+        top: 0 !important.
+        z-index: 1000 !important.
+        background-color: #ffffff !important.
+        border-bottom: 1px solid #e5e5e5 !important.
     }
     .sh-mobile-header, .nav-pills {
-        position: sticky !important;
-        top: 70px !important;
-        z-index: 999 !important;
-        background-color: #ffffff !important;
+        position: sticky !important.
+        top: 70px !important.
+        z-index: 999 !important.
+        background-color: #ffffff !important.
     }
 
     /* 2. УБИРАЕМ УРОДСКИЙ ХОВЕР С ЛОГОТИПА И ТЕЛЕФОНА */
     header > a, header .logo, header a[href^="tel:"] {
-        background-color: transparent !important;
-        color: #111111 !important;
-        border: none !important;
-        text-decoration: none !important;
+        background-color: transparent !important.
+        color: #111111 !important.
+        border: none !important.
+        text-decoration: none !important.
     }
     header nav a:hover, .nav-pills a:hover {
-        background-color: #111111 !important;
-        color: #ffffff !important;
+        background-color: #111111 !important.
+        color: #ffffff !important.
     }
 
     /* 3. ВОССТАНАВЛИВАЕМ НИЖНИЕ РАМКИ У КНОПОК */
     button, .btn, .btn-primary, [type="submit"], .sh-map-btn, .sh-promo-btn, .sh-map-actions a {
-        border-top: 1px solid #111111 !important;
-        border-right: 1px solid #111111 !important;
-        border-bottom: 1px solid #111111 !important;
-        border-left: 1px solid #111111 !important;
+        border-top: 1px solid #111111 !important.
+        border-right: 1px solid #111111 !important.
+        border-bottom: 1px solid #111111 !important.
+        border-left: 1px solid #111111 !important.
     }
     .sh-map-actions a:last-child, a[href*="yandex"] {
-        border-radius: 50px !important;
+        border-radius: 50px !important.
     }
 
     /* Убираем обрезку у контейнера с кнопками карты, чтобы нижняя рамка не пропадала */
     .sh-map-actions, .sh-map, .sh-contacts-grid {
-        overflow: visible !important;
+        overflow: visible !important.
     }
 
     /* Возвращаем форму пилюли для круглых кнопок */
-    .sh-map-actions a, .sh-map-btn {
-        border-radius: 50px !important;
+    .sh-map-actions a, .sh-map_btn {
+        border-radius: 50px !important.
     }
     /* И квадратную для прямоугольных */
     .sh-map-actions button, .sh-promo-btn {
-        border-radius: 0 !important;
+        border-radius: 0 !important.
     }
 
     /* 4. ТЕЛЕФОН В ЗАПИСИ НЕ ОРАНЖЕВЫЙ */
     a[href^="tel:"]:hover, .sh-booking a[href^="tel:"]:hover {
-        color: #111111 !important;
-        text-decoration: none !important;
+        color: #111111 !important.
+        text-decoration: none !important.
     }
 
     /* 5. ПРЯЧЕМ СТАРЫЙ ГРАФИК В КОНТАКТАХ */
     .sh-contacts .sh-hours, .sh-contacts p:has-text("09:00") {
-        display: none !important;
+        display: none !important.
     }
 
     /* ==========================================
@@ -939,32 +966,32 @@ img, iframe, video { max-width: 100% !important; height: auto !important; }
        ========================================== */
     /* 1. УБИВАЕМ ЧЕРНЫЙ ХОВЕР У ЛОГОТИПА "ИМПЕРИЯ" */
     header > a:first-child, header .logo, header .brand, header a[href="/"] {
-        background-color: transparent !important;
-        color: #111111 !important;
-        border: none !important;
-        box-shadow: none !important;
+        background-color: transparent !important.
+        color: #111111 !important.
+        border: none !important.
+        box-shadow: none !important.
     }
 
     /* 2. ВОССТАНАВЛИВАЕМ РАМКИ У КНОПОК КАРТЫ (И ВСЕХ ОСТАЛЬНЫХ) */
     /* Отменяем сброс рамки, который мы делали для ссылок */
-    button, .btn, .btn-primary, [type="submit"], .sh-map-btn, .sh-promo-btn, .sh-map-actions a, .sh-map-actions button {
-        border: 1px solid #111111 !important;
-        border-bottom: 1px solid #111111 !important;
-        background-clip: padding-box !important;
+    button, .btn, .btn-primary, [type="submit"], .sh-map_btn, .sh-promo-btn, .sh-map-actions a, .sh-map-actions button {
+        border: 1px solid #111111 !important.
+        border-bottom: 1px solid #111111 !important.
+        background-clip: padding-box !important.
     }
 
     /* Убираем обрезку у контейнера с кнопками карты, чтобы нижняя рамка не пропадала */
     .sh-map-actions, .sh-map, .sh-contacts-grid {
-        overflow: visible !important;
+        overflow: visible !important.
     }
 
     /* Возвращаем форму пилюли для круглых кнопок */
-    .sh-map-actions a, .sh-map-btn {
-        border-radius: 50px !important;
+    .sh-map-actions a, .sh-map_btn {
+        border-radius: 50px !important.
     }
     /* И квадратную для прямоугольных */
     .sh-map-actions button, .sh-promo-btn {
-        border-radius: 0 !important;
+        border-radius: 0 !important.
     }
 }
 </style>
@@ -976,10 +1003,10 @@ img, iframe, video { max-width: 100% !important; height: auto !important; }
     form a[href^="tel:"],
     .sh-booking .btn, 
     .sh-form .btn {
-        background-color: #111111 !important;
-        color: #ffffff !important;
-        border: 1px solid #111111 !important;
-        border-radius: 0 !important;
+        background-color: #111111 !important.
+        color: #ffffff !important.
+        border: 1px solid #111111 !important.
+        border-radius: 0 !important.
     }
 
     /* Ховер: инверсия */
@@ -988,8 +1015,8 @@ img, iframe, video { max-width: 100% !important; height: auto !important; }
     form a[href^="tel:"]:hover,
     .sh-booking .btn:hover, 
     .sh-form .btn:hover {
-        background-color: #ffffff !important;
-        color: #111111 !important;
+        background-color: #ffffff !important.
+        color: #111111 !important.
     }
 </style>
 
@@ -1018,25 +1045,25 @@ img, iframe, video { max-width: 100% !important; height: auto !important; }
     .nav-pills a.active,
     .nav-pills a.is-active,
     .nav-pills a:focus-visible {
-        background-color: transparent !important;
-        color: #111111 !important;
-        border: 1px solid #e5e5e5 !important;
-        border-radius: 50px !important;
-        padding: 8px 16px !important;
-        text-decoration: none !important;
-        outline: none !important;
-        box-shadow: none !important;
-        -webkit-tap-highlight-color: transparent !important;
-        transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
+        background-color: transparent !important.
+        color: #111111 !important.
+        border: 1px solid #e5e5e5 !important.
+        border-radius: 50px !important.
+        padding: 8px 16px !important.
+        text-decoration: none !important.
+        outline: none !important.
+        box-shadow: none !important.
+        -webkit-tap-highlight-color: transparent !important.
+        transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease !important.
     }
 
     /* Active state from scrollspy - only for scrollspy, NOT for tap */
     header nav a.is-active,
     .sh-anchors a.is-active,
     .nav-pills a.is-active {
-        background-color: #111111 !important;
-        color: #ffffff !important;
-        border-color: #111111 !important;
+        background-color: #111111 !important.
+        color: #ffffff !important.
+        border-color: #111111 !important.
     }
 
     /* HOVER: ONLY on devices with hover capability (desktop) */
@@ -1044,9 +1071,9 @@ img, iframe, video { max-width: 100% !important; height: auto !important; }
     header nav a:hover,
     .sh-anchors a:hover,
     .nav-pills a:hover {
-        background-color: #111111 !important;
-        color: #ffffff !important;
-        border-color: #111111 !important;
+        background-color: #111111 !important.
+        color: #ffffff !important.
+        border-color: #111111 !important.
     }
     }
 
@@ -1055,21 +1082,21 @@ img, iframe, video { max-width: 100% !important; height: auto !important; }
     header nav a:active,
     .sh-anchors a:active,
     .nav-pills a:active {
-        background-color: #111111 !important;
-        color: #ffffff !important;
-        border-color: #111111 !important;
+        background-color: #111111 !important.
+        color: #ffffff !important.
+        border-color: #111111 !important.
     }
     }
 
     /* Kill blue tap highlight everywhere */
     a, button, .btn {
-        -webkit-tap-highlight-color: transparent !important;
+        -webkit-tap-highlight-color: transparent !important.
     }
 
     /* Prevent text selection on nav */
     header nav a, .sh-anchors a, .nav-pills a {
-        user-select: none !important;
-        -webkit-user-select: none !important;
+        user-select: none !important.
+        -webkit-user-select: none !important.
     }
 </style>
 </head>
@@ -1084,7 +1111,7 @@ img, iframe, video { max-width: 100% !important; height: auto !important; }
                 <a href="#contacts">Контакты</a></nav>
       <a href="tel:+79992461381" style="color: #111111; text-decoration: none; font-weight: 600;">+7 (999) 246-13-81</a>
     </div>
-  </header><nav class="sh-anchors" aria-label="Разделы страницы"><a href="#services">Услуги</a><a href="#promo">Акция</a><a href="#reviews">Отзывы</a><a href="#booking">Запись</a><a href="#contacts">Контакты</a></nav><script>(function(){var n=document.querySelector('.sh-anchors'),h=document.querySelector('header');if(!n||!h)return;function f(){n.style.top=h.offsetHeight+'px';document.documentElement.style.scrollPaddingTop=(h.offsetHeight+n.offsetHeight+8)+'px';}f();addEventListener('resize',f);var links=Array.prototype.slice.call(n.querySelectorAll('a'));var ids=links.map(function(a){return a.getAttribute('href').slice(1);});function setActive(id){links.forEach(function(a){a.classList.toggle('is-active',a.getAttribute('href')==='#'+id);});}var lock=0;links.forEach(function(a){a.addEventListener('click',function(){lock=Date.now()+1200;setActive(a.getAttribute('href').slice(1));});});function mark(){if(Date.now()<lock)return;var y=scrollY+h.offsetHeight+n.offsetHeight+40,cur=null;ids.forEach(function(id){var s=document.getElementById(id);if(s&&s.offsetTop<=y)cur=id;});setActive(cur);}mark();addEventListener('scroll',mark,{passive:true});})();</script><script>(function(){var headerNav=document.querySelector('header nav');var anchorsNav=document.query.querySelector('.sh-anchors');var mobileNav=document.querySelector('.nav-pills');var allNavs=[headerNav,anchorsNav,mobileNav].filter(Boolean);var links=[];allNavs.forEach(function(nav){if(nav){links=links.concat(Array.prototype.slice.call(nav.querySelectorAll('a')));}});var ids=links.map(function(a){return a.getAttribute('href').slice(1);});function setActive(id){links.forEach(function(a){a.classList.toggle('is-active',a.getAttribute('href')==='#'+id);});}var lock=0;links.forEach(function(a){a.addEventListener('click',function(){lock=Date.now()+1200;setActive(a.getAttribute('href').slice(1));});});function mark(){if(Date.now()<lock)return;var h=document.querySelector('header');var y=scrollY+(h?h.offsetHeight:0)+80,cur=null;ids...
+  </header><nav class="sh-anchors" aria-label="Разделы страницы"><a href="#services">Услуги</a><a href="#promo">Акция</a><a href="#reviews">Отзывы</a><a href="#booking">Запись</a><a href="#contacts">Контакты</a></nav><script>(function(){var n=document.querySelector('.sh-anchors'),h=document.querySelector('header');if(!n||!h)return;function f(){n.style.top=h.offsetHeight+'px';document.documentElement.style.scrollPaddingTop=(h.offsetHeight+n.offsetHeight+8)+'px';}f();addEventListener('resize',f);var links=Array.prototype.slice.call(n.querySelectorAll('a'));var ids=links.map(function(a){return a.getAttribute('href').slice(1);});function setActive(id){links.forEach(function(a){a.classList.toggle('is-active',a.getAttribute('href')==='#'+id);});}var lock=0;links.forEach(function(a){a.addEventListener('click',function(){lock=Date.now()+1200;setActive(a.getAttribute('href').slice(1));});});function mark(){if(Date.now()<lock)return;var y=scrollY+h.offsetHeight+n.offsetHeight+40,cur=null;ids.forEach(function(id){var s=document.getElementById(id);if(s&&s.offsetTop<=y)cur=id;});setActive(cur);}mark();addEventListener('scroll',mark,{passive:true});})();</script><script>(function(){var headerNav=document.querySelector('header nav');var anchorsNav=document.querySelector('.sh-anchors');var mobileNav=document.querySelector('.nav-pills');var allNavs=[headerNav,anchorsNav,mobileNav].filter(Boolean);var links=[];allNavs.forEach(function(nav){if(nav){links=links.concat(Array.prototype.slice.call(nav.querySelectorAll('a')));}});var ids=links.map(function(a){return a.getAttribute('href').slice(1);});function setActive(id){links.forEach(function(a){a.classList.toggle('is-active',a.getAttribute('href')==='#'+id);});}var lock=0;links.forEach(function(a){a.addEventListener('click',function(){lock=Date.now()+1200;setActive(a.getAttribute('href').slice(1));});});function mark(){if(Date.now()<lock)return;var h=document.querySelector('header');var y=scrollY+(h?h.offsetHeight:0)+80,cur=null;ids...
   <section id="hero" >
     <div class="container">
       <div class="hero-grid">
