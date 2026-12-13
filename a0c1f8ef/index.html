@@ -95,6 +95,11 @@ footer { padding: 60px 0; border-top: 1px solid var(--line); text-align: center;
             <p>ул. Ленина, 1</p>
           </div>
         </div>
+        {% if telegram %}
+        <div class="hero-cta" style="margin-top: 32px;">
+          <a href="https://t.me/test_bot" class="btn-primary" target="_blank">Написать в Telegram</a>
+        </div>
+        {% endif %}
       </div>
     </section>
   </main>
