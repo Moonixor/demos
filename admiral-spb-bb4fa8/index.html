@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ru" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Адмирал — автосервис на Морской набережной (демонстрационный макет)</title>
+  <meta name="description" content="Демонстрационный макет Cremonto для автосервиса «Адмирал»: подтверждённые услуги и контакты. Не является официальным сайтом автосервиса.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f2eee6">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/serif-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/golos-cyr.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/hero-inspection.jpg" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/site-config.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <div class="demo-banner" role="note">
+    <div class="wrap">Демонстрационный макет Cremonto. Не является официальным сайтом автосервиса</div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="wrap site-header__inner">
+      <a class="logo" href="#top" aria-label="Адмирал — на главную">
+        <span class="logo__name" data-cfg="businessName">Адмирал</span>
+        <span class="logo__kind" data-cfg="businessKind">автосервис</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
+        <span class="menu-toggle__line"></span>
+        <span class="menu-toggle__line"></span>
+      </button>
+
+      <nav class="nav" id="site-nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#services">Услуги</a></li>
+          <li><a class="nav__link" href="#process">Порядок работы</a></li>
+          <li><a class="nav__link" href="#workshop">Мастерская</a></li>
+          <li><a class="nav__link" href="#faq">Вопросы</a></li>
+          <li><a class="nav__link" href="#contacts">Контакты</a></li>
+        </ul>
+        <div class="nav__extra">
+          <p class="nav__phone"><a href="tel:+79219510185" data-cfg-href="phoneHref" data-cfg-phone>+7 (921) 951-01-85</a></p>
+          <a class="btn btn--primary" href="#contacts">Связаться</a>
+        </div>
+      </nav>
+
+      <div class="site-header__actions">
+        <p class="header-phone"><a href="tel:+79219510185" data-cfg-href="phoneHref" data-cfg-phone>+7 (921) 951-01-85</a></p>
+        <a class="btn btn--primary header-cta" href="#contacts">Связаться</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============================== Первый экран ============================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__inner">
+        <div class="hero__text">
+          <p class="kicker">Автосервис на Морской набережной</p>
+          <h1 id="hero-title">Сначала осмотр.<br>Потом — смета.<br>Потом — ремонт.</h1>
+          <p class="lead">«Адмирал» — автосервис в Санкт-Петербурге: компьютерная диагностика, техническое обслуживание, ремонт двигателя и коробки передач, тормозной системы, подвески и рулевого управления, кузовной ремонт, покраска и электрика.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="tel:+79219510185" data-cfg-href="phoneHref">Позвонить</a>
+            <a class="link-arrow" href="https://wa.me/79219510185" data-cfg-href="whatsapp" target="_blank" rel="noopener noreferrer">Написать в WhatsApp <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+          </div>
+          <p class="hero__note">Демонстрационный макет. Не является официальным сайтом автосервиса. Контакты и перечень услуг взяты из открытых карточек Яндекс.Карт, 2ГИС и Zoon.</p>
+        </div>
+        <figure class="hero__media">
+          <img src="assets/img/hero-inspection.jpg" width="1800" height="1200" alt="Мастер со светодиодным фонариком осматривает моторный отсек автомобиля" fetchpriority="high">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================== Услуги ============================== -->
+    <section class="section services" id="services" aria-labelledby="services-title">
+      <div class="wrap services__grid">
+        <header class="sec-aside" data-reveal>
+          <p class="kicker">Услуги</p>
+          <h2 id="services-title">Направления работ, подтверждённые карточками сервиса</h2>
+          <p class="sec-aside__text">Список составлен по карточкам «Адмирала» в Яндекс.Картах, 2ГИС и Zoon. Цены на макете не публикуются: стоимость работ называется после осмотра автомобиля.</p>
+        </header>
+
+        <ol class="svc-list" data-reveal>
+          <li class="svc">
+            <div class="svc__main">
+              <h3>Компьютерная диагностика</h3>
+              <p>Считывание кодов ошибок и показаний датчиков, проверка электронных блоков управления.</p>
+              <ul class="svc__works">
+                <li>компьютерная диагностика автомобиля</li>
+                <li>диагностика двигателя и электронных систем</li>
+                <li>эндоскопия двигателя</li>
+              </ul>
+            </div>
+            <div class="svc__side">
+              <p class="svc__price svc__price--text">Стоимость после осмотра</p>
+            </div>
+          </li>
+
+          <li class="svc">
+            <div class="svc__main">
+              <h3>Техническое обслуживание</h3>
+              <p>Плановое обслуживание автомобиля: замена масла и расходников, проверка состояния систем.</p>
+              <ul class="svc__works">
+                <li>базовое и полное сервисное обслуживание</li>
+                <li>замена масла</li>
+                <li>замена ГРМ</li>
+                <li>замена свечей зажигания</li>
+              </ul>
+            </div>
+            <div class="svc__side">
+              <p class="svc__price svc__price--text">Стоимость после осмотра</p>
+            </div>
+          </li>
+
+          <li class="svc">
+            <div class="svc__main">
+              <h3>Двигатель и коробка передач</h3>
+              <p>Ремонт силового агрегата и трансмиссии, включая автоматические и роботизированные коробки.</p>
+              <ul class="svc__works">
+                <li>ремонт двигателя</li>
+                <li>ремонт АКПП, КПП, РКПП, DSG</li>
+                <li>ремонт сцепления</li>
+                <li>ремонт ГБЦ</li>
+                <li>ремонт турбокомпрессора</li>
+              </ul>
+            </div>
+            <div class="svc__side">
+              <p class="svc__price svc__price--text">Стоимость после осмотра</p>
+            </div>
+          </li>
+
+          <li class="svc">
+            <div class="svc__main">
+              <h3>Тормозная система, подвеска и рулевое управление</h3>
+              <p>Ремонт узлов, отвечающих за торможение, устойчивость и управляемость автомобиля.</p>
+              <ul class="svc__works">
+                <li>ремонт тормозной системы</li>
+                <li>ремонт ходовой части</li>
+                <li>ремонт рулевых реек</li>
+                <li>ремонт карданных валов</li>
+                <li>восстановление рычагов</li>
+              </ul>
+            </div>
+            <div class="svc__side">
+              <p class="svc__price svc__price--text">Стоимость после осмотра</p>
+            </div>
+          </li>
+
+          <li class="svc">
+            <div class="svc__main">
+              <h3>Кузовной ремонт и покраска</h3>
+              <p>Восстановление кузова и лакокрасочного покрытия, в том числе локальная покраска.</p>
+              <ul class="svc__works">
+                <li>кузовной ремонт</li>
+                <li>покраска автомобиля</li>
+                <li>ремонт пластиковых бамперов</li>
+                <li>локальная покраска</li>
+                <li>полировка</li>
+              </ul>
+            </div>
+            <div class="svc__side">
+              <p class="svc__price svc__price--text">Стоимость после осмотра</p>
+            </div>
+          </li>
+
+          <li class="svc">
+            <div class="svc__main">
+              <h3>Электрика и дополнительное оборудование</h3>
+              <p>Ремонт электрооборудования, установка дополнительных устройств и обслуживание кондиционера.</p>
+              <ul class="svc__works">
+                <li>ремонт автоэлектрики и автоэлектроники</li>
+                <li>ремонт стартеров и генераторов</li>
+                <li>установка парктроника</li>
+                <li>сигнализация</li>
+                <li>заправка и ремонт автокондиционера</li>
+              </ul>
+            </div>
+            <div class="svc__side">
+              <p class="svc__price svc__price--text">Стоимость после осмотра</p>
+            </div>
+          </li>
+
+          <li class="svc">
+            <div class="svc__main">
+              <h3>Прочие работы</h3>
+              <p>Дополнительные направления, указанные в карточке сервиса.</p>
+              <ul class="svc__works">
+                <li>ремонт выхлопной системы</li>
+                <li>ремонт топливной системы</li>
+                <li>ремонт системы охлаждения</li>
+                <li>ремонт и удаление катализаторов</li>
+                <li>чистка форсунок, промывка инжектора</li>
+                <li>шумоизоляция</li>
+                <li>запчасти и комплектующие под заказ</li>
+              </ul>
+            </div>
+            <div class="svc__side">
+              <p class="svc__price svc__price--text">Стоимость после осмотра</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================== Порядок работы ============================== -->
+    <section class="section process" id="process" aria-labelledby="process-title">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <div>
+            <p class="kicker kicker--light">Порядок работы</p>
+            <h2 id="process-title">Как проходит обращение</h2>
+          </div>
+          <p class="sec-head__lead">Типовой порядок работ, описанный для демонстрационного макета. Он носит справочный характер; точные условия мастер подтверждает при обращении.</p>
+        </header>
+
+        <ol class="steps" data-reveal>
+          <li class="step">
+            <span class="step__num">Шаг 1</span>
+            <h3>Обращение</h3>
+            <p>Позвоните по телефону +7 (921) 951-01-85 или напишите в WhatsApp либо Telegram: опишите автомобиль, год выпуска и что беспокоит.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">Шаг 2</span>
+            <h3>Осмотр и диагностика</h3>
+            <p>Мастер осматривает автомобиль и при необходимости проводит компьютерную диагностику, чтобы определить причину неисправности.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">Шаг 3</span>
+            <h3>Согласование работ</h3>
+            <p>Перечень работ и стоимость согласуются с вами до начала ремонта. Стоимость зависит от модели, состояния автомобиля и объёма работ.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">Шаг 4</span>
+            <h3>Ремонт и выдача</h3>
+            <p>Выполняются согласованные работы; результат проверяется перед выдачей автомобиля.</p>
+          </li>
+        </ol>
+
+        <div class="process__foot" data-reveal>
+          <p class="process__note">Стоимость работ на макете не публикуется: подтверждённого прайса нет, итоговая сумма определяется после осмотра автомобиля.</p>
+          <a class="btn btn--light" href="#contacts">Перейти к контактам</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== Мастерская ============================== -->
+    <section class="section workshop" id="workshop" aria-labelledby="workshop-title">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <div>
+            <p class="kicker">Мастерская</p>
+            <h2 id="workshop-title">Иллюстративные кадры</h2>
+          </div>
+          <p class="sec-head__lead">Фотографии из фотобанка Unsplash (Unsplash License). Они не являются съёмкой сервиса «Адмирал» и показывают типовые работы, о которых идёт речь на странице. Нажмите на кадр, чтобы открыть его крупнее.</p>
+        </header>
+
+        <div class="gallery" data-reveal>
+          <figure class="gallery__fig gallery__fig--a">
+            <button class="gallery__item" type="button" data-full="assets/img/shop-tire.jpg" data-caption="Мастер в красных перчатках устанавливает шину на легкосплавный диск">
+              <img src="assets/img/shop-tire.jpg" width="1400" height="933" loading="lazy" alt="Мастер в красных перчатках устанавливает шину на легкосплавный диск">
+              <span class="gallery__zoom" aria-hidden="true">Увеличить</span>
+            </button>
+            <figcaption><span>Установка шины на диск</span></figcaption>
+          </figure>
+
+          <figure class="gallery__fig gallery__fig--b">
+            <button class="gallery__item" type="button" data-full="assets/img/shop-hood.jpg" data-caption="Автомобиль на подъёмнике, мастер работает под капотом">
+              <img src="assets/img/shop-hood.jpg" width="1400" height="933" loading="lazy" alt="Автомобиль на подъёмнике, мастер работает под капотом">
+              <span class="gallery__zoom" aria-hidden="true">Увеличить</span>
+            </button>
+            <figcaption><span>Автомобиль на подъёмнике, работа под капотом</span></figcaption>
+          </figure>
+
+          <figure class="gallery__fig gallery__fig--c">
+            <button class="gallery__item" type="button" data-full="assets/img/engine-head.jpg" data-caption="Двигатель в разборе: газораспределительный механизм крупным планом">
+              <img src="assets/img/engine-head.jpg" width="1200" height="800" loading="lazy" alt="Крупный план газораспределительного механизма двигателя">
+              <span class="gallery__zoom" aria-hidden="true">Увеличить</span>
+            </button>
+            <figcaption><span>Двигатель в разборе: привод ГРМ</span></figcaption>
+          </figure>
+
+          <figure class="gallery__fig gallery__fig--d">
+            <button class="gallery__item" type="button" data-full="assets/img/shop-cart.jpg" data-caption="Плоскогубцы и гаечные ключи на стене мастерской">
+              <img src="assets/img/shop-cart.jpg" width="1400" height="933" loading="lazy" alt="Плоскогубцы и гаечные ключи висят на стене мастерской">
+              <span class="gallery__zoom" aria-hidden="true">Увеличить</span>
+            </button>
+            <figcaption><span>Инструмент на стене мастерской</span></figcaption>
+          </figure>
+
+          <figure class="gallery__fig gallery__fig--e">
+            <button class="gallery__item" type="button" data-full="assets/img/brake-rotor.jpg" data-caption="Тормозной диск и суппорт крупным планом">
+              <img src="assets/img/brake-rotor.jpg" width="1200" height="802" loading="lazy" alt="Тормозной диск и суппорт крупным планом">
+              <span class="gallery__zoom" aria-hidden="true">Увеличить</span>
+            </button>
+            <figcaption><span>Тормозной диск и суппорт</span></figcaption>
+          </figure>
+
+          <figure class="gallery__fig gallery__fig--f">
+            <button class="gallery__item" type="button" data-full="assets/img/tire-tread.jpg" data-caption="Рисунок протектора на стопке шин">
+              <img src="assets/img/tire-tread.jpg" width="1000" height="1500" loading="lazy" alt="Рисунок протектора на нескольких шинах, сложенных стопкой">
+              <span class="gallery__zoom" aria-hidden="true">Увеличить</span>
+            </button>
+            <figcaption><span>Протектор шин крупным планом</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== Вопросы ============================== -->
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq__grid">
+        <header class="sec-aside" data-reveal>
+          <p class="kicker">Вопросы</p>
+          <h2 id="faq-title">Коротко о том, что обычно спрашивают</h2>
+          <p class="sec-aside__text">Ответы носят справочный характер. Демонстрационный макет не является официальным сайтом автосервиса; актуальные условия уточняйте по телефону или в мессенджерах.</p>
+          <p class="faq__phone"><a class="faq__phone-num contact-link" href="tel:+79219510185" data-cfg-href="phoneHref" data-cfg-phone>+7 (921) 951-01-85</a></p>
+        </header>
+
+        <div class="faq__list" data-reveal>
+          <details class="faq-item" open>
+            <summary>Как узнать стоимость ремонта?</summary>
+            <div class="faq-item__body"><p>Стоимость зависит от модели, состояния автомобиля и объёма работ. Позвоните или напишите в мессенджер: мастер сориентирует после осмотра. На макете цены не публикуются, так как подтверждённого прайса нет.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Как записаться на ремонт?</summary>
+            <div class="faq-item__body"><p>По телефону +7 (921) 951-01-85, в WhatsApp или Telegram. Адрес сервиса — Санкт-Петербург, Морская набережная, 37, корп. 3 (цокольный этаж).</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Какие работы выполняет сервис?</summary>
+            <div class="faq-item__body"><p>Компьютерная диагностика, техническое обслуживание, ремонт двигателя и коробки передач, тормозной системы, подвески и рулевого управления, кузовной ремонт и покраска, электрика и дополнительное оборудование. Подробнее — в разделе «Услуги».</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Что входит в диагностику?</summary>
+            <div class="faq-item__body"><p>Осмотр автомобиля и компьютерная диагностика: чтение кодов ошибок и показаний датчиков. По итогам мастер объясняет, какие работы необходимы.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Почему на сайте нет прайса?</summary>
+            <div class="faq-item__body"><p>Подтверждённого прайса в открытых источниках нет, поэтому мы не публикуем цифры. Итоговая стоимость работ называется после осмотра автомобиля.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Где находится сервис?</summary>
+            <div class="faq-item__body"><p>Санкт-Петербург, Морская набережная, 37, корп. 3 (цокольный этаж). <a class="contact-link" href="https://yandex.ru/maps/org/admiral/229656963861/" data-cfg-href="mapUrl" target="_blank" rel="noopener noreferrer">Открыть на Яндекс.Картах</a>.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== Контакты ============================== -->
+    <section class="section contacts" id="contacts" aria-labelledby="contacts-title">
+      <div class="wrap contacts__grid">
+        <header class="contacts__info" data-reveal>
+          <p class="kicker">Связь</p>
+          <h2 id="contacts-title">Контакты</h2>
+          <p class="contacts__lead">Подтверждённые контакты из карточек сервиса в Яндекс.Картах и Zoon; адрес также подтверждён карточкой 2ГИС. Для записи используйте телефон или мессенджеры.</p>
+
+          <dl class="contact-list">
+            <div><dt>Телефон</dt><dd><a class="contact-link contact-list__phone" href="tel:+79219510185" data-cfg-href="phoneHref" data-cfg-phone>+7 (921) 951-01-85</a></dd></div>
+            <div><dt>Адрес</dt><dd><a class="contact-link" href="https://yandex.ru/maps/org/admiral/229656963861/" data-cfg-href="mapUrl" target="_blank" rel="noopener noreferrer" data-cfg="address">Санкт-Петербург, Морская набережная, 37, корп. 3 (цокольный этаж)</a></dd></div>
+            <div><dt>WhatsApp</dt><dd><a class="contact-link" href="https://wa.me/79219510185" data-cfg-href="whatsapp" target="_blank" rel="noopener noreferrer">Написать в WhatsApp</a></dd></div>
+            <div><dt>Telegram</dt><dd><a class="contact-link" href="https://t.me/+79219510185" data-cfg-href="telegram" target="_blank" rel="noopener noreferrer">Написать в Telegram</a></dd></div>
+            <div><dt>VK</dt><dd><a class="contact-link" href="https://vk.ru/club71482008" data-cfg-href="vk" target="_blank" rel="noopener noreferrer">Группа «Адмирал-Авто» во ВКонтакте</a></dd></div>
+          </dl>
+
+          <p class="contacts__disclaimer">«Адмирал» — реальный автосервис. Этот сайт — демонстрационный макет Cremonto и не является официальным сайтом автосервиса. Контакты и услуги взяты из открытых источников и могут измениться.</p>
+        </header>
+
+        <div class="contacts__aside" data-reveal>
+          <h3>Почему здесь нет формы заявки</h3>
+          <p>Макет не подключён к серверу и не принимает заявки, поэтому формы на странице нет. Чтобы записаться или задать вопрос, позвоните по телефону +7 (921) 951-01-85 или напишите в WhatsApp либо Telegram.</p>
+          <h3>Почему не указаны цены и часы работы</h3>
+          <p>Подтверждённого прайса нет: стоимость зависит от состояния автомобиля и объёма работ и называется после осмотра. График работы в открытых источниках расходится, поэтому на макете он не публикуется.</p>
+          <p class="contacts__source">Источники: <a class="contact-link" href="https://yandex.ru/maps/org/admiral/229656963861/" target="_blank" rel="noopener noreferrer">Яндекс.Карты</a>, <a class="contact-link" href="https://2gis.ru/spb/firm/5348553838828072" target="_blank" rel="noopener noreferrer">2ГИС</a>, <a class="contact-link" href="https://zoon.ru/spb/autoservice/avtoservis_admiral_na_morskoj_naberezhnoj/" target="_blank" rel="noopener noreferrer">Zoon</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================== Подвал ============================== -->
+  <footer class="site-footer">
+    <div class="wrap site-footer__top">
+      <div class="site-footer__brand">
+        <p class="logo logo--footer" aria-hidden="true"><span class="logo__name" data-cfg="businessName">Адмирал</span><span class="logo__kind" data-cfg="businessKind">автосервис</span></p>
+        <p class="site-footer__about">Демонстрационный макет Cremonto. Не является официальным сайтом автосервиса «Адмирал». Контакты и перечень услуг взяты из открытых карточек Яндекс.Карт, 2ГИС и Zoon.</p>
+      </div>
+
+      <nav class="site-footer__nav" aria-label="Навигация в подвале">
+        <p class="site-footer__title">Разделы</p>
+        <ul>
+          <li><a href="#services">Услуги</a></li>
+          <li><a href="#process">Порядок работы</a></li>
+          <li><a href="#workshop">Мастерская</a></li>
+          <li><a href="#faq">Вопросы</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-footer__legal">
+        <p class="site-footer__title">Документы</p>
+        <ul>
+          <li><a href="legal.html#about">О макете</a></li>
+          <li><a href="legal.html#sources">Источники данных</a></li>
+          <li><a href="legal.html#terms">Условия демонстрации</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="wrap site-footer__bottom">
+      <p>© <span data-year>2026</span> <span data-cfg="businessName">Адмирал</span> — демонстрационный макет Cremonto. Не является официальным сайтом автосервиса и публичной офертой.</p>
+      <p>Фото: Unsplash, лицензия Unsplash. Источники и авторы — в <code>IMAGE_SOURCES.md</code>.</p>
+    </div>
+  </footer>
+
+  <!-- ============================== Лайтбокс ============================== -->
+  <dialog class="lightbox" id="lightbox" aria-label="Просмотр фотографии">
+    <div class="lightbox__bar">
+      <span class="lightbox__count" aria-live="polite">01 / 06</span>
+      <button class="lightbox__close" type="button" data-lb="close" aria-label="Закрыть просмотр">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg>
+      </button>
+    </div>
+    <figure class="lightbox__figure">
+      <img class="lightbox__img" src="" alt="">
+      <figcaption class="lightbox__caption" data-lb-caption></figcaption>
+    </figure>
+    <div class="lightbox__nav">
+      <button type="button" data-lb="prev" aria-label="Предыдущее фото"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 4l-6 6 6 6"/></svg></button>
+      <button type="button" data-lb="next" aria-label="Следующее фото"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+    </div>
+  </dialog>
+</body>
+</html>
