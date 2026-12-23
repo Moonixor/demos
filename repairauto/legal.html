@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>О демо-сайте — RepairAuto (демо-сайт)</title>
+  <meta name="description" content="Пояснения к демонстрационному макету сайта автосервиса «RepairAuto»: что происходит с данными, откуда взяты сведения и что подготовить перед реальным запуском.">
+  <meta name="theme-color" content="#f2eee6">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/serif-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/golos-cyr.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/site-config.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="legal">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap site-header__inner">
+      <a class="logo" href="index.html#top" aria-label="RepairAuto — на главную">
+        <span class="logo__name" data-cfg="businessName">RepairAuto</span>
+        <span class="logo__kind" data-cfg="businessKind">автосервис</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
+        <span class="menu-toggle__line"></span>
+        <span class="menu-toggle__line"></span>
+      </button>
+
+      <nav class="nav" id="site-nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html#services">Услуги</a></li>
+          <li><a class="nav__link" href="index.html#process">Порядок работы</a></li>
+          <li><a class="nav__link" href="index.html#prices">Стоимость</a></li>
+          <li><a class="nav__link" href="index.html#workshop">Мастерская</a></li>
+          <li><a class="nav__link" href="index.html#faq">Вопросы</a></li>
+        </ul>
+        <div class="nav__extra">
+          <p class="nav__phone"><a href="tel:+79602868578"><span data-cfg-phone>+7 (960) 286-85-78</span></a> <span class="phone-demo" data-cfg-phone-note></span></p>
+          <a class="btn btn--primary" href="index.html#request">Оставить заявку</a>
+        </div>
+      </nav>
+
+      <div class="site-header__actions">
+        <p class="header-phone"><a href="tel:+79602868578"><span data-cfg-phone>+7 (960) 286-85-78</span></a> <span class="phone-demo" data-cfg-phone-note></span></p>
+        <a class="btn btn--primary header-cta" href="index.html#request">Оставить заявку</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="legal-page">
+    <div class="wrap">
+      <p class="kicker">Пояснения</p>
+      <h1>О демо-сайте — и почему здесь нет документов</h1>
+      <p class="legal-lead">На этом сайте нет действующих политики или соглашения: он демонстрационный и ничего не собирает. Ниже — два раздела с пояснениями, «О персональных данных — демо» и «Об условиях демонстрации», и что нужно подготовить перед реальным запуском.</p>
+
+      <p class="legal-page__notice"><strong>Важно.</strong> «RepairAuto» — автосервис, для которого подготовлен этот демонстрационный макет. Форма работает в демонстрационном режиме: данные не отправляются, не записываются в cookies и localStorage и не передаются третьим лицам. Тексты ниже — не юридические документы и не шаблоны, готовые к использованию.</p>
+
+      <article id="privacy" aria-labelledby="privacy-title">
+        <p class="legal-page__stamp">Пояснение · не действующий документ</p>
+        <h2 id="privacy-title">О персональных данных — демо</h2>
+        <p>Это не политика обработки персональных данных. Такого документа у демонстрационного сайта нет и быть не может: он не собирает персональные данные. Введённый в форму текст остаётся в браузере, используется только для показа итога проверки на этой же странице и исчезает после её закрытия или перезагрузки.</p>
+
+        <h3>Что должно быть в реальной политике</h3>
+        <ul>
+          <li>кто оператор: название компании, ИНН, ОГРН, адрес, контакт для обращений;</li>
+          <li>какие данные собираются через форму (имя, телефон, комментарий) и с какой целью;</li>
+          <li>правовое основание обработки, срок хранения и порядок удаления;</li>
+          <li>кому передаются данные (хостинг, почтовый сервис, CRM) и на каком основании;</li>
+          <li>как отозвать согласие и как направить запрос на удаление данных;</li>
+          <li>требования 152-ФЗ, если сайт работает в России.</li>
+        </ul>
+
+        <h3>Порядок подготовки</h3>
+        <p>Документ готовит заказчик — при необходимости с юристом. После этого в форме появляется отдельное согласие на обработку данных со ссылкой на действующую политику; сейчас в форме такого согласия нет, а галочка означает только понимание демонстрационного режима.</p>
+      </article>
+
+      <article id="terms" aria-labelledby="terms-title">
+        <p class="legal-page__stamp">Пояснение · не действующий документ</p>
+        <h2 id="terms-title">Об условиях демонстрации</h2>
+        <p>Это не пользовательское соглашение, а описание того, что показано на демонстрационном макете. Название, телефон, адрес, ссылки на Telegram и ВКонтакте и перечень направлений работ взяты из открытой карточки организации в 2ГИС. Цены, график работы и иные сведения, отсутствующие в источнике, на сайте не публикуются. Сайт не является публичной офертой; итоговая стоимость определяется после осмотра автомобиля.</p>
+
+        <h3>Демо-форма заявки</h3>
+        <p>Форма проверяет заполнение полей и ничего не отправляет: сетевых запросов нет, данные не сохраняются. Кнопка «Заполнить примером» подставляет вымышленные данные. Сообщение «Демонстрация завершена» означает именно это — заявка никуда не поступила.</p>
+
+        <h3>Фотографии</h3>
+        <p>Все снимки — иллюстративные, из фотобанка Unsplash (Unsplash License). Они не показывают работы сервиса «RepairAuto» и не выдаются за его съёмку. Авторы, источники и оговорки о лицензии — в файле IMAGE_SOURCES.md. Для реального запуска нужны собственные фотографии мастерской или снимки с подтверждёнными согласиями изображённых людей и правообладателей.</p>
+      </article>
+
+      <a class="btn btn--ghost legal-page__back" href="index.html">← Вернуться на главную</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__bottom">
+      <p>© <span data-year>2026</span> <span data-cfg="businessName">RepairAuto</span> — демо-макет. Не является публичной офертой.</p>
+      <p>Фото: Unsplash, лицензия Unsplash.</p>
+    </div>
+  </footer>
+</body>
+</html>

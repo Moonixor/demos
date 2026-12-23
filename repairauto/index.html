@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ru" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RepairAuto — автосервис (демо-сайт)</title>
+  <meta name="description" content="Демонстрационный макет сайта автосервиса «RepairAuto»: направления работ, адрес и контакты. Телефон и адрес — из открытых источников; цены не публикуются.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f2eee6">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RepairAuto">
+  <meta property="og:title" content="RepairAuto — автосервис (демо-сайт)">
+  <meta property="og:description" content="Направления работ, контакты и адрес автосервиса «RepairAuto». Демонстрационный макет сайта: форма не отправляет данные.">
+  <meta property="og:url" content="">
+  <meta property="og:image" content="assets/img/og-cover.jpg">
+  <meta property="og:image:alt" content="Мастер со светодиодным фонариком осматривает моторный отсек автомобиля">
+  <meta property="og:locale" content="ru_RU">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RepairAuto — автосервис (демо-сайт)">
+  <meta name="twitter:description" content="Направления работ, контакты и адрес автосервиса «RepairAuto». Демонстрационный макет сайта: форма не отправляет данные.">
+  <meta name="twitter:image" content="assets/img/og-cover.jpg">
+  <meta name="twitter:image:alt" content="Мастер со светодиодным фонариком осматривает моторный отсек автомобиля">
+  <link rel="preload" href="assets/fonts/serif-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/golos-cyr.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/hero-inspection.jpg" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/site-config.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap site-header__inner">
+      <a class="logo" href="#top" aria-label="RepairAuto — на главную">
+        <span class="logo__name" data-cfg="businessName">RepairAuto</span>
+        <span class="logo__kind" data-cfg="businessKind">автосервис</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
+        <span class="menu-toggle__line"></span>
+        <span class="menu-toggle__line"></span>
+      </button>
+
+      <nav class="nav" id="site-nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#services">Услуги</a></li>
+          <li><a class="nav__link" href="#process">Порядок работы</a></li>
+          <li><a class="nav__link" href="#prices">Стоимость</a></li>
+          <li><a class="nav__link" href="#workshop">Мастерская</a></li>
+          <li><a class="nav__link" href="#faq">Вопросы</a></li>
+        </ul>
+        <div class="nav__extra">
+          <p class="nav__phone"><a href="tel:+79602868578"><span data-cfg-phone>+7 (960) 286-85-78</span></a> <span class="phone-demo" data-cfg-phone-note></span></p>
+          <a class="btn btn--primary" href="#request">Оставить заявку</a>
+        </div>
+      </nav>
+
+      <div class="site-header__actions">
+        <p class="header-phone"><a href="tel:+79602868578"><span data-cfg-phone>+7 (960) 286-85-78</span></a> <span class="phone-demo" data-cfg-phone-note></span></p>
+        <a class="btn btn--primary header-cta" href="#request">Оставить заявку</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__inner">
+        <div class="hero__text">
+          <p class="kicker">Автосервис</p>
+          <h1 id="hero-title">Легковые и грузовые.<br>Двигатель, ходовая,<br>выхлоп и диагностика.</h1>
+          <p class="lead">RepairAuto — автосервис для легковых и грузовых автомобилей: ремонт бензиновых и дизельных двигателей, дизельной топливной системы, ходовой части, рулевых реек, выхлопных систем и АКПП. Также — компьютерная диагностика, развал-схождение и замена масла.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#request">Оставить заявку</a>
+            <a class="link-arrow" href="#services">Направления работ <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+          </div>
+          <p class="hero__note">Демонстрационный макет сайта. Название, телефон, адрес и перечень работ — из открытых источников; цены не публикуются.</p>
+        </div>
+        <figure class="hero__media">
+          <img src="assets/img/hero-inspection.jpg" width="1800" height="1200" alt="Мастер со светодиодным фонариком осматривает моторный отсек автомобиля" fetchpriority="high">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section services" id="services" aria-labelledby="services-title">
+      <div class="wrap services__grid">
+        <header class="sec-aside" data-reveal>
+          <p class="kicker">Услуги</p>
+          <h2 id="services-title">11 направлений: легковые и грузовые автомобили, от двигателя до выхлопной системы</h2>
+          <p class="sec-aside__text">Выберите нужное направление обслуживания. При отправке заявки вы сможете указать, какая услуга вас интересует. Цены не публикуются: стоимость и объём работ уточняют после осмотра автомобиля.</p>
+        </header>
+
+        <ol class="svc-list" data-reveal>
+          <li class="svc">
+            <div class="svc__main">
+              <h3>Ремонт бензиновых двигателей</h3>
+              <p>Диагностика и ремонт бензиновых двигателей легковых и грузовых автомобилей. Объём работ определяют после осмотра.</p>
+            </div>
+            <div class="svc__side">
+              <button class="svc__cta" type="button" data-service="Ремонт бензиновых двигателей" aria-label="Уточнить: ремонт бензиновых двигателей">Уточнить <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button>
+            </div>
+          </li>
+
+          <li class="svc">
+            <div class="svc__main">
+              <h3>Ремонт дизельных двигателей</h3>
+              <p>Диагностика и ремонт дизельных двигателей. Конкретный перечень работ зависит от состояния автомобиля и определяется после осмотра.</p>
+            </div>
+            <div class="svc__side">
+              <button class="svc__cta" type="button" data-service="Ремонт дизельных двигателей" aria-label="Уточнить: ремонт дизельных двигателей">Уточнить <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button>
+            </div>
+          </li>
+
+          <li class="svc">
+            <div class="svc__main">
+              <h3>Ремонт дизельной топливной системы</h3>
+              <p>Ремонт топливной системы дизельных двигателей. Конкретный объём работ определяют после диагностики.</p>
+            </div>
+            <div class="svc__side">
+              <button class="svc__cta" type="button" data-service="Ремонт дизельной топливной системы" aria-label="Уточнить: ремонт дизельной топливной системы">Уточнить <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button>
+            </div>
+          </li>
+
+          <li class="svc">
+            <div class="svc__main">
+              <h3>Ремонт АКПП</h3>
+              <p>Диагностика и ремонт автоматических коробок передач. Необходимость и объём работ уточняют после проверки.</p>
+            </div>
+            <div class="svc__side">
+              <button class="svc__cta" type="button" data-service="Ремонт АКПП" aria-label="Уточнить: ремонт акпп">Уточнить <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button>
+            </div>
+          </li>
+
+          <li class="svc">
+            <div class="svc__main">
+              <h3>Ремонт ходовой части автомобиля</h3>
+              <p>Проверка и ремонт элементов ходовой части. Перечень работ и необходимых деталей определяют после осмотра автомобиля.</p>
+            </div>
+            <div class="svc__side">
+              <button class="svc__cta" type="button" data-service="Ремонт ходовой части автомобиля" aria-label="Уточнить: ремонт ходовой части автомобиля">Уточнить <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button>
+            </div>
+          </li>
+
+          <li class="svc">
+            <div class="svc__main">
+              <h3>Ремонт рулевых реек</h3>
+              <p>Ремонт рулевых реек; необходимость и объём работ определяют после осмотра.</p>
+            </div>
+            <div class="svc__side">
+              <button class="svc__cta" type="button" data-service="Ремонт рулевых реек" aria-label="Уточнить: ремонт рулевых реек">Уточнить <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button>
+            </div>
+          </li>
+
+          <li class="svc">
+            <div class="svc__main">
+              <h3>Ремонт выхлопных систем</h3>
+              <p>Ремонт элементов выхлопной системы автомобиля. Состав работ зависит от найденных повреждений.</p>
+            </div>
+            <div class="svc__side">
+              <button class="svc__cta" type="button" data-service="Ремонт выхлопных систем" aria-label="Уточнить: ремонт выхлопных систем">Уточнить <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button>
+            </div>
+          </li>
+
+          <li class="svc">
+            <div class="svc__main">
+              <h3>Развал-схождение</h3>
+              <p>Регулировка углов установки колёс (развал-схождение).</p>
+            </div>
+            <div class="svc__side">
+              <button class="svc__cta" type="button" data-service="Развал-схождение" aria-label="Уточнить: развал-схождение">Уточнить <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button>
+            </div>
+          </li>
+
+          <li class="svc">
+            <div class="svc__main">
+              <h3>Компьютерная диагностика автомобилей</h3>
+              <p>Подключение сканера, чтение кодов ошибок и проверка показаний систем автомобиля. Результаты используют для планирования ремонта.</p>
+            </div>
+            <div class="svc__side">
+              <button class="svc__cta" type="button" data-service="Компьютерная диагностика автомобилей" aria-label="Уточнить: компьютерная диагностика автомобилей">Уточнить <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button>
+            </div>
+          </li>
+
+          <li class="svc">
+            <div class="svc__main">
+              <h3>Замена масла</h3>
+              <p>Замена моторного масла и масляного фильтра.</p>
+            </div>
+            <div class="svc__side">
+              <button class="svc__cta" type="button" data-service="Замена масла" aria-label="Уточнить: замена масла">Уточнить <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button>
+            </div>
+          </li>
+
+          <li class="svc">
+            <div class="svc__main">
+              <h3>Грузовой автосервис</h3>
+              <p>Ремонт и обслуживание грузовых автомобилей. Перечень работ согласуют после осмотра.</p>
+            </div>
+            <div class="svc__side">
+              <button class="svc__cta" type="button" data-service="Грузовой автосервис" aria-label="Уточнить: грузовой автосервис">Уточнить <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section process" id="process" aria-labelledby="process-title">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <div>
+            <p class="kicker kicker--light">Порядок работы</p>
+            <h2 id="process-title">Как может проходить обращение</h2>
+          </div>
+          <p class="sec-head__lead">Типовой сценарий из четырёх шагов. На демо-сайте заявка не отправляется, а порядок работы конкретного сервиса стоит уточнить у него напрямую.</p>
+        </header>
+
+        <ol class="steps" data-reveal>
+          <li class="step">
+            <span class="step__num">Шаг 1</span>
+            <h3>Обращение</h3>
+            <p>Клиент описывает, что беспокоит, и оставляет контакт. В рабочей версии сайта заявка поступила бы в сервис, а мастер уточнил бы детали.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">Шаг 2</span>
+            <h3>Осмотр и диагностика</h3>
+            <p>Автомобиль осматривают, при необходимости подключают диагностическое оборудование. Что именно проверялось, зависит от обращения.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">Шаг 3</span>
+            <h3>Согласование</h3>
+            <p>До начала работ обсуждают перечень работ и стоимость. На демо-сайте этот этап показан как пример.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">Шаг 4</span>
+            <h3>Ремонт и выдача</h3>
+            <p>Выполняют согласованные работы и возвращают автомобиль. Состав работ фиксируется в заказ-наряде.</p>
+          </li>
+        </ol>
+
+        <div class="process__foot" data-reveal>
+          <p class="process__note">Это типовой сценарий для примера, а не описание внутренних правил сервиса. Фактический порядок работы и сроки уточняйте у «RepairAuto».</p>
+          <a class="btn btn--light" href="#request">Оставить заявку</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section prices" id="prices" aria-labelledby="prices-title">
+      <div class="wrap prices__grid">
+        <header class="sec-aside" data-reveal>
+          <p class="kicker">Стоимость</p>
+          <h2 id="prices-title">Стоимость работ — после осмотра</h2>
+          <p class="sec-aside__text">В открытых источниках цены не опубликованы, поэтому на демо-сайте их нет: примерные суммы мы не подставляем. Итоговая стоимость зависит от модели автомобиля, состояния узлов, объёма работ и выбранных запчастей; её уточняют после осмотра.</p>
+          <a class="btn btn--ghost" href="#request">Оставить заявку</a>
+        </header>
+
+        <div class="price-groups" data-reveal>
+          <section class="price-group">
+            <h3>Что влияет на расчёт</h3>
+            <ul class="price-factors">
+              <li><strong>Модель и год выпуска</strong>От конкретного автомобиля зависят перечень работ и подбор деталей.</li>
+              <li><strong>Состояние узлов</strong>Объём необходимого ремонта определяют после осмотра.</li>
+              <li><strong>Объём работ</strong>Стоимость зависит от того, какие операции потребовались.</li>
+              <li><strong>Запчасти и расходные материалы</strong>Их стоимость учитывают отдельно от работ.</li>
+            </ul>
+          </section>
+          <section class="price-group">
+            <h3>Как уточнить стоимость</h3>
+            <ul class="price-factors">
+              <li><strong>Позвонить</strong><a href="tel:+79602868578">+7 (960) 286-85-78</a> — телефон, указанный в открытых источниках.</li>
+              <li><strong>Написать в Telegram</strong><a href="https://t.me/stationservivekydrovo" target="_blank" rel="noopener noreferrer">t.me/stationservivekydrovo</a></li>
+              <li><strong>Оставить заявку</strong>В рабочей версии сайта форма передавала бы обращение сервису. На демо-сайте форма только проверяет поля и ничего не отправляет.</li>
+            </ul>
+            <p class="price-note">Цены не публикуются и не являются публичной офертой. Указанная информация о сервисе «RepairAuto» взята из открытых источников.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section workshop" id="workshop" aria-labelledby="workshop-title">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <div>
+            <p class="kicker">Мастерская</p>
+            <h2 id="workshop-title">Иллюстрации из фотобанка</h2>
+          </div>
+          <p class="sec-head__lead">Шесть иллюстративных кадров из фотобанка Unsplash: шиномонтаж, работа под капотом, двигатель, инструмент, тормоза, протектор шин. Это не съёмка сервиса «RepairAuto» и не перечень его работ — фото взяты как нейтральные иллюстрации тем авторемонта. Нажмите на кадр, чтобы открыть его крупнее.</p>
+        </header>
+
+        <div class="gallery" data-reveal>
+          <figure class="gallery__fig gallery__fig--a">
+            <button class="gallery__item" type="button" data-full="assets/img/shop-tire.jpg" data-caption="Мастер в красных перчатках устанавливает шину на легкосплавный диск">
+              <img src="assets/img/shop-tire.jpg" width="1400" height="933" loading="lazy" alt="Мастер в красных перчатках устанавливает шину на легкосплавный диск">
+              <span class="gallery__zoom" aria-hidden="true">Увеличить</span>
+            </button>
+            <figcaption><span>Установка шины на диск</span></figcaption>
+          </figure>
+
+          <figure class="gallery__fig gallery__fig--b">
+            <button class="gallery__item" type="button" data-full="assets/img/shop-hood.jpg" data-caption="Автомобиль на подъёмнике, мастер работает под капотом">
+              <img src="assets/img/shop-hood.jpg" width="1400" height="933" loading="lazy" alt="Автомобиль на подъёмнике, мастер работает под капотом">
+              <span class="gallery__zoom" aria-hidden="true">Увеличить</span>
+            </button>
+            <figcaption><span>Автомобиль на подъёмнике, работа под капотом</span></figcaption>
+          </figure>
+
+          <figure class="gallery__fig gallery__fig--c">
+            <button class="gallery__item" type="button" data-full="assets/img/engine-head.jpg" data-caption="Двигатель в разборе: газораспределительный механизм крупным планом">
+              <img src="assets/img/engine-head.jpg" width="1200" height="800" loading="lazy" alt="Крупный план газораспределительного механизма двигателя">
+              <span class="gallery__zoom" aria-hidden="true">Увеличить</span>
+            </button>
+            <figcaption><span>Двигатель в разборе: привод ГРМ</span></figcaption>
+          </figure>
+
+          <figure class="gallery__fig gallery__fig--d">
+            <button class="gallery__item" type="button" data-full="assets/img/shop-cart.jpg" data-caption="Плоскогубцы и гаечные ключи на стене мастерской">
+              <img src="assets/img/shop-cart.jpg" width="1400" height="933" loading="lazy" alt="Плоскогубцы и гаечные ключи висят на стене мастерской">
+              <span class="gallery__zoom" aria-hidden="true">Увеличить</span>
+            </button>
+            <figcaption><span>Инструмент на стене мастерской</span></figcaption>
+          </figure>
+
+          <figure class="gallery__fig gallery__fig--e">
+            <button class="gallery__item" type="button" data-full="assets/img/brake-rotor.jpg" data-caption="Тормозной диск и суппорт крупным планом">
+              <img src="assets/img/brake-rotor.jpg" width="1200" height="802" loading="lazy" alt="Тормозной диск и суппорт крупным планом">
+              <span class="gallery__zoom" aria-hidden="true">Увеличить</span>
+            </button>
+            <figcaption><span>Тормозной диск и суппорт</span></figcaption>
+          </figure>
+
+          <figure class="gallery__fig gallery__fig--f">
+            <button class="gallery__item" type="button" data-full="assets/img/tire-tread.jpg" data-caption="Рисунок протектора на стопке шин">
+              <img src="assets/img/tire-tread.jpg" width="1000" height="1500" loading="lazy" alt="Рисунок протектора на нескольких шинах, сложенных стопкой">
+              <span class="gallery__zoom" aria-hidden="true">Увеличить</span>
+            </button>
+            <figcaption><span>Протектор шин крупным планом</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq__grid">
+        <header class="sec-aside" data-reveal>
+          <p class="kicker">Вопросы</p>
+          <h2 id="faq-title">Коротко о том, что обычно спрашивают</h2>
+          <p class="sec-aside__text">Ответы ниже основаны на информации из открытых источников и особенностях демонстрационного макета. Форма на сайте только проверяет поля и ничего не отправляет.</p>
+          <p class="faq__phone"><a href="tel:+79602868578"><span class="faq__phone-num" data-cfg-phone>+7 (960) 286-85-78</span></a><small data-cfg-phone-note></small></p>
+        </header>
+
+        <div class="faq__list" data-reveal>
+          <details class="faq-item" open>
+            <summary>Какие направления работ есть у сервиса?</summary>
+            <div class="faq-item__body"><p>В открытых источниках указаны: ремонт бензиновых двигателей, ремонт дизельных двигателей, ремонт дизельной топливной системы, ремонт акпп, ремонт ходовой части автомобиля, ремонт рулевых реек, ремонт выхлопных систем, развал-схождение, компьютерная диагностика автомобилей, замена масла и грузовой автосервис. Других услуг на этом демо-сайте не заявлено.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Сколько стоит ремонт?</summary>
+            <div class="faq-item__body"><p>Цены в открытых источниках не опубликованы, поэтому на сайте их нет — примерные суммы мы не подставляем. Стоимость зависит от модели, состояния автомобиля и объёма работ; её уточняют после осмотра.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Можно ли записаться онлайн?</summary>
+            <div class="faq-item__body"><p>На демо-сайте онлайн-запись не подключена. Форма ниже только проверяет заполнение полей и ничего не отправляет. В рабочей версии сайта приём заявок настраивается отдельно.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Как связаться с сервисом?</summary>
+            <div class="faq-item__body"><p>Телефон: +7 (960) 286-85-78. Адрес: Промышленная улица, 41а. Telegram: t.me/stationservivekydrovo. Телефон, адрес и ссылки взяты из открытых источников.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Почему на сайте нет графика работы?</summary>
+            <div class="faq-item__body"><p>График работы не указан в открытых источниках, поэтому мы не публикуем его на демо-сайте. Актуальный режим работы можно уточнить у сервиса по телефону или в Telegram.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Чьи фотографии на сайте?</summary>
+            <div class="faq-item__body"><p>Иллюстрации взяты из фотобанка Unsplash (лицензия Unsplash). Это не съёмка сервиса «RepairAuto»: кадры показывают общие темы авторемонта. Авторы и ссылки на исходники — в файле IMAGE_SOURCES.md.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>С какими автомобилями работает сервис?</summary>
+            <div class="faq-item__body"><p>Сервис заявляет работу и с легковыми, и с грузовыми автомобилями: в открытых источниках есть направления «Легковой автосервис» и «Грузовой автосервис».</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contacts" id="request" aria-labelledby="contacts-title">
+      <div class="wrap contacts__grid">
+        <header class="contacts__info" data-reveal>
+          <p class="kicker">Связь</p>
+          <h2 id="contacts-title">Оставить заявку</h2>
+          <p class="contacts__lead">В рабочей версии сайта здесь можно было бы описать, что беспокоит: модель, год, пробег и симптомы, — а сотрудник сервиса связался бы и уточнил детали. Это демонстрационный макет: форма ниже только проверяет поля, ничего не отправляет и не сохраняет.</p>
+
+          <dl class="contact-list">
+            <div><dt>Телефон</dt><dd><a class="contact-list__phone" href="tel:+79602868578"><span data-cfg-phone>+7 (960) 286-85-78</span></a> <span class="phone-demo" data-cfg-phone-note></span></dd></div>
+            <div><dt>Адрес</dt><dd data-cfg="address">Промышленная улица, 41а</dd></div>
+            <div><dt>Telegram</dt><dd><a href="https://t.me/stationservivekydrovo" target="_blank" rel="noopener noreferrer">t.me/stationservivekydrovo</a></dd></div>
+          </dl>
+
+          <p class="contacts__disclaimer">Это демонстрационный макет сайта «RepairAuto». Форма проверяет поля, но никуда не отправляет данные; онлайн-запись на демо-сайте не подключена.</p>
+        </header>
+
+        <div class="contacts__form" data-reveal>
+          <form class="form" id="booking-form" action="#" novalidate autocomplete="off">
+            <p class="form__notice" id="form-notice"><strong>Демонстрационный режим.</strong> Данные не отправляются и не сохраняются. Не вводите реальные персональные данные.</p>
+            <div class="form__row">
+              <div class="field">
+                <label for="field-name">Как к вам обращаться</label>
+                <input type="text" id="field-name" name="name" autocomplete="off" placeholder="Имя" aria-describedby="error-name" required>
+                <p class="field__error" id="error-name" hidden></p>
+              </div>
+              <div class="field">
+                <label for="field-phone">Телефон</label>
+                <input type="tel" id="field-phone" name="phone" autocomplete="off" inputmode="tel" placeholder="+7 (___) ___-__-__" aria-describedby="error-phone" required>
+                <p class="field__error" id="error-phone" hidden></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="field-service">Услуга <span class="field__optional">— если уже знаете</span></label>
+              <select id="field-service" name="service">
+                <option value="">Не выбрана</option>
+              </select>
+              <p class="form__chip" id="service-chip" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="field-comment">Комментарий <span class="field__optional">— необязательно</span></label>
+              <textarea id="field-comment" name="comment" rows="3" placeholder="Модель, год, пробег и что беспокоит"></textarea>
+            </div>
+
+            <div class="field field--consent">
+              <label class="consent">
+                <input type="checkbox" id="field-consent" name="consent" aria-describedby="error-consent" required>
+                <span>Понимаю, что это демонстрационный макет: данные не отправляются и не сохраняются.</span>
+              </label>
+              <p class="field__error" id="error-consent" hidden></p>
+            </div>
+
+            <div class="form-errors" id="form-errors" role="alert" tabindex="-1" hidden>
+              <p>Проверьте, пожалуйста, поля:</p>
+              <ul id="form-errors-list"></ul>
+            </div>
+
+            <div class="form__foot">
+              <div class="form__actions">
+                <button class="btn btn--primary" type="submit">Оставить заявку</button>
+                <button class="btn btn--ghost" type="button" id="form-fill-demo" aria-label="Заполнить форму вымышленными демонстрационными данными">Заполнить примером</button>
+              </div>
+              <p class="form__note" id="form-note">Кнопка «Оставить заявку» только проверяет заполнение полей: данные не отправляются и не сохраняются. Пример заполнения — вымышленные данные.</p>
+            </div>
+          </form>
+
+          <div class="form-success" id="form-success" hidden>
+            <h3 id="success-title" tabindex="-1">Демонстрация завершена. Никакая заявка не была отправлена</h3>
+            <p id="success-text">Поля заполнены верно, но это демонстрационный макет: данные никуда не ушли и нигде не сохранились. Ниже — то, что вы вводили; после закрытия или перезагрузки страницы оно исчезнет. В рабочей версии сайта заявка поступила бы в сервис, и сотрудник связался бы с вами.</p>
+            <div id="success-summary" class="form-success__summary"></div>
+            <button class="btn btn--ghost" type="button" id="form-retry">Заполнить ещё раз</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__top">
+      <div class="site-footer__brand">
+        <p class="logo logo--footer" aria-hidden="true"><span class="logo__name" data-cfg="businessName">RepairAuto</span><span class="logo__kind" data-cfg="businessKind">автосервис</span></p>
+        <p class="site-footer__about">Демонстрационный макет сайта автосервиса «RepairAuto». Контакты и перечень направлений — из открытых источников; цены, график работы и отзывы на сайте не публикуются. Не является публичной офертой.</p>
+      </div>
+
+      <nav class="site-footer__nav" aria-label="Навигация в подвале">
+        <p class="site-footer__title">Разделы</p>
+        <ul>
+          <li><a href="#services">Услуги</a></li>
+          <li><a href="#process">Порядок работы</a></li>
+          <li><a href="#prices">Стоимость</a></li>
+          <li><a href="#workshop">Мастерская</a></li>
+          <li><a href="#faq">Вопросы</a></li>
+          <li><a href="#request">Оставить заявку</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-footer__legal">
+        <p class="site-footer__title">Документы</p>
+        <ul>
+          <li><a href="legal.html#privacy">О персональных данных — демо</a></li>
+          <li><a href="legal.html#terms">Об условиях демонстрации</a></li>
+          <li><a href="legal.html">О демо-сайте</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="wrap site-footer__bottom">
+      <p>© <span data-year>2026</span> <span data-cfg="businessName">RepairAuto</span> — демо-макет. Не является публичной офертой.</p>
+      <p>Фото: Unsplash, лицензия Unsplash. Авторы — в <code>IMAGE_SOURCES.md</code>.</p>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Просмотр фотографии">
+    <div class="lightbox__bar">
+      <span class="lightbox__count" aria-live="polite">01 / 06</span>
+      <button class="lightbox__close" type="button" data-lb="close" aria-label="Закрыть просмотр">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg>
+      </button>
+    </div>
+    <figure class="lightbox__figure">
+      <img class="lightbox__img" src="" alt="">
+      <figcaption class="lightbox__caption" data-lb-caption></figcaption>
+    </figure>
+    <div class="lightbox__nav">
+      <button type="button" data-lb="prev" aria-label="Предыдущее фото"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 4l-6 6 6 6"/></svg></button>
+      <button type="button" data-lb="next" aria-label="Следующее фото"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+    </div>
+  </dialog>
+</body>
+</html>
